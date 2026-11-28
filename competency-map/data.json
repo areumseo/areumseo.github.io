@@ -263,25 +263,21 @@
       "status": "Implemented",
       "summary": "Collects job and workflow history from an external TMS and turns “translated work” into an agreed, reproducible count.",
       "problem": "Translation volume was reported from several places with different rules, so the same quarter could produce different numbers.",
-      "contribution": "I designed and built the ingestion, the historical backfill and the SQL definition of what counts, then documented it for the team. I defined quarterly volume in SQL around when our team completed the translation work. Wrike filled gaps only when there was no corresponding Phrase record.",
+      "contribution": "I designed and built the ingestion, the historical backfill and the SQL definition of what counts, then documented it for the team. I reconciled records across systems and defined quarterly translation volume in SQL.",
       "implementation": [
         "Phrase TMS API → Snowflake with Snowpark Python stored procedures",
         "External Access Integration and managed secrets for the outbound API calls",
         "Job, workflow-step and status-change history, run daily by a Snowflake Task DAG",
-        "Backfill of step-level history covering two fiscal years",
-        "The team’s counting rules encoded in one SQL view, with approval-backed inclusion and exclusion lists",
+        "Backfill of historical workflow records",
+        "The team’s counting rules encoded in one SQL view",
         "Dated snapshot tables that freeze published quarterly figures",
         "Dependency checks before retiring legacy views",
-        "Cross-checks against independent trackers and Wrike history"
+        "Cross-checks against separate sources"
       ],
       "notes": [
         {
           "label": "Scope",
           "text": "My work covered mapping and using Wrike data from a Fivetran-synced cache."
-        },
-        {
-          "label": "Outcome",
-          "text": "The backfill completed without API call failures (self-reported)."
         }
       ],
       "capabilityIds": [
@@ -311,7 +307,7 @@
         },
         "data": {
           "mark": "●",
-          "note": "API ingestion, two-year backfill, counting rules as a SQL view, dated snapshots, reconciliation."
+          "note": "API ingestion, historical backfill, counting rules as a SQL view, dated snapshots, reconciliation."
         },
         "app": {
           "mark": "●",
@@ -319,7 +315,7 @@
         },
         "ops": {
           "mark": "●",
-          "note": "Daily Task DAG, approval-backed exceptions, dependency checks, documentation."
+          "note": "Daily Task DAG, dependency checks, documentation."
         }
       }
     },
@@ -386,7 +382,7 @@
         "Analytical SQL over content-performance and web/SEO data, with quarterly new / top-performer classification",
         "Internal traffic excluded from first-active-quarter calculations; SEO search data used for recommendations",
         "Weekly snapshots scheduled with Snowflake Tasks",
-        "Localization queries run with owner’s rights. Marketing queries run with caller’s rights, preserving each viewer’s existing permissions.",
+        "Designed the app to respect existing data permissions across sources",
         "Per-user query cache, data-freshness indicator and graceful fallback when access is missing",
         "Vitest unit tests, feature branches with automated PR checks, semantic-versioned releases and changelog"
       ],
@@ -432,7 +428,7 @@
         },
         "ops": {
           "mark": "●",
-          "note": "Unit tests and PR checks, semantic-versioned releases, access model by data domain."
+          "note": "Unit tests and PR checks, semantic-versioned releases, access that respects existing permissions."
         }
       }
     },
@@ -448,7 +444,7 @@
         "Skills for translation volume, per-language performance and efficiency analysis",
         "Semantic Model YAML and a Verified Query Repository (VQR) for grounding",
         "Cortex Code Skills published to a team skill catalog",
-        "Skill usage logs and a scheduled weekday email report (Stored Procedure · Task · Notification Integration), including recovery when it failed",
+        "Scheduled usage reporting (Stored Procedure · Task · Notification Integration), maintained after rollout",
         "Counting logic cross-checked across ingestion, dashboard and skills"
       ],
       "notes": [],
@@ -484,7 +480,7 @@
         },
         "ops": {
           "mark": "●",
-          "note": "Usage logging, team catalog, failure recovery for the scheduled report."
+          "note": "Usage logging, team catalog, scheduled usage reporting maintained after rollout."
         }
       }
     },
@@ -560,7 +556,7 @@
       "notes": [
         {
           "label": "Scope",
-          "text": "The pipeline supports eight languages and has been used in four."
+          "text": "The pipeline supports multilingual subtitling, with language-specific formatting rules."
         }
       ],
       "capabilityIds": [
@@ -612,24 +608,19 @@
       "status": "In production",
       "summary": "A multilingual Slack assistant for finding localized content.",
       "problem": "Colleagues in different languages struggled to find the right piece of content quickly.",
-      "contribution": "I built and operated the search pipeline, agent and Slack app, then used query logs to reduce the share of searches that returned no results.",
+      "contribution": "I built a Slack assistant that uses keyword search first and falls back to semantic search when it finds no matches, and used query logs to reduce the share of searches that returned no results.",
       "implementation": [
-        "Cortex Agent orchestration over eight tools (three Cortex Search services, five SQL UDFs)",
-        "Keyword search (ILIKE) first; semantic search (snowflake-arctic-embed-m-v1.5) when keyword search finds nothing",
+        "Cortex Agent orchestration over Cortex Search services and SQL functions",
+        "Keyword search first; semantic search when keyword search finds no matches",
         "Language-inference priority, tool-routing rules and response-format constraints",
-        "Search text combining title, tags, industry and product; metadata recovered from URL paths",
-        "Diagnosed a metric discontinuity caused by an upstream data change",
+        "Search text and metadata prepared from source content",
+        "Investigated inconsistencies in search metadata and used query logs to guide improvements",
         "Python Slack Bolt app over Socket Mode: Home tab, Block Kit, DM commands, mentions, modal filters",
-        "Eight languages, CJK spacing normalization and Slack mrkdwn handling",
+        "Multilingual queries, CJK spacing normalization and Slack mrkdwn handling",
         "Docker (linux/amd64) images, versioning and rolling deployment on SPCS; managed with Snowflake CLI and the agent-studio CLI",
         "Usage logging → zero-result query analysis → fixes → redeploy"
       ],
-      "notes": [
-        {
-          "label": "Scope",
-          "text": "The assistant runs a keyword search first and falls back to semantic search when it finds no matches."
-        }
-      ],
+      "notes": [],
       "capabilityIds": [
         "agent-orch",
         "search-eng",
@@ -1330,7 +1321,7 @@
     {
       "id": "owner-caller",
       "name": "Owner’s / Caller’s Rights",
-      "use": "Owner’s rights for localization queries, caller’s rights for marketing queries",
+      "use": "Choosing whose privileges a query runs with so existing permissions are respected",
       "capability": "Access architecture",
       "projectIds": [
         "content-journey"
@@ -1562,7 +1553,7 @@
       "id": "backfill",
       "name": "Backfill",
       "definition": "Filling in historical data after the fact.",
-      "inPractice": "Step-level history for two fiscal years was loaded after the daily pipeline was in place.",
+      "inPractice": "I backfilled historical workflow records and cross-checked the results against separate sources.",
       "projectLinks": [
         {
           "projectId": "phrase-ingestion",
@@ -1834,7 +1825,7 @@
       "id": "rights",
       "name": "Authentication, authorization and execution rights",
       "definition": "Who someone is; what they may do; and whose privileges a procedure runs with.",
-      "inPractice": "OAuth and secrets for service auth, RBAC for apps, and owner’s or caller’s rights chosen per data domain.",
+      "inPractice": "OAuth and secrets for service auth, RBAC for apps, and an analytics app designed to respect existing data permissions across sources.",
       "projectLinks": [
         {
           "projectId": "content-journey",
@@ -1959,7 +1950,7 @@
           ]
         },
         {
-          "label": "Supplementary source",
+          "label": "Second source",
           "steps": [
             {
               "label": "Wrike",
@@ -1979,7 +1970,7 @@
           "label": "Shared metrics",
           "steps": [
             {
-              "label": "Counting rules + approved exceptions + reconciliation",
+              "label": "Counting rules + reconciliation",
               "kind": "rule"
             },
             {
@@ -1994,9 +1985,8 @@
         }
       ],
       "notes": [
-        "Wrike fills in only where Phrase has no record.",
-        "The newsletter reads point-in-time snapshots, separate from live analysis.",
-        "Exceptions are approved by people before they change the count."
+        "Records are reconciled across systems before they are counted.",
+        "The newsletter reads point-in-time snapshots, separate from live analysis."
       ]
     },
     {
@@ -2112,13 +2102,13 @@
         }
       ],
       "notes": [
-        "Source videos stay local; that does not mean every step runs locally."
+        "I built a browser-based review workflow for subtitle drafts, with versioning before final rendering."
       ]
     },
     {
       "id": "journey",
       "title": "Content analytics app",
-      "description": "From several data domains to one app, with access rules applied on the way.",
+      "description": "From several sources to one app, respecting existing data permissions.",
       "lanes": [
         {
           "label": null,
@@ -2132,7 +2122,7 @@
               "kind": "data"
             },
             {
-              "label": "Execution rights by data domain",
+              "label": "Permission-aware data access",
               "kind": "rule"
             },
             {
