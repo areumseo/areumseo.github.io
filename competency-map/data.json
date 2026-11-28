@@ -197,10 +197,10 @@
       "id": "operations-dashboard",
       "title": "Operations Dashboard",
       "kind": "project",
-      "status": "Implemented",
-      "summary": "One daily view of localization operations data that previously lived in separate tools.",
+      "status": "",
+      "summary": "A daily dashboard for localization requests, translation volume, and costs.",
       "problem": "Request, translation-volume and cost-efficiency data sat in different systems, so answering a simple operational question meant stitching sources together by hand.",
-      "contribution": "I built the dashboard end to end: the SQL data layer, the metric logic, the app, and a natural-language “Ask the data” feature that uses the same metric definitions as the cards.",
+      "contribution": "I built the dashboard, defined its metrics in SQL, and added an “Ask the data” feature that uses the same definitions as the dashboard cards.",
       "implementation": [
         "Next.js, React and TypeScript app running on Snowflake App Runtime (SPCS)",
         "SQL data layer joining Phrase TMS and Wrike data with fiscal-quarter logic",
@@ -260,10 +260,10 @@
       "id": "phrase-ingestion",
       "title": "Phrase TMS Ingestion Pipeline",
       "kind": "project",
-      "status": "Implemented",
-      "summary": "Collects job and workflow history from an external TMS and turns “translated work” into an agreed, reproducible count.",
+      "status": "",
+      "summary": "A pipeline that makes quarterly translation volume reproducible from job and workflow history.",
       "problem": "Translation volume was reported from several places with different rules, so the same quarter could produce different numbers.",
-      "contribution": "I designed and built the ingestion, the historical backfill and the SQL definition of what counts, then documented it for the team. I reconciled records across systems and defined quarterly translation volume in SQL.",
+      "contribution": "I built the ingestion pipeline, backfilled historical records, and wrote a SQL view that assigns work to the quarter when the team completed the translation.",
       "implementation": [
         "Phrase TMS API → Snowflake with Snowpark Python stored procedures",
         "External Access Integration and managed secrets for the outbound API calls",
@@ -323,10 +323,10 @@
       "id": "shared-metrics",
       "title": "Shared Metrics & Semantic Layer",
       "kind": "foundation",
-      "status": "Implemented",
-      "summary": "Shared metric definitions power the dashboard, agent and analytics skills. The newsletter uses snapshots to preserve the figures as published.",
+      "status": "",
+      "summary": "Shared metric definitions for the dashboard, AI agent, analytics skills, and newsletter.",
       "problem": "The same metric was being calculated in several places, and the numbers drifted.",
-      "contribution": "I consolidated duplicated logic into shared metric views and a semantic model, and documented the definitions.",
+      "contribution": "I consolidated duplicate calculations into shared views and documented the metric definitions. I used point-in-time snapshots to preserve the newsletter figures as published.",
       "implementation": [
         "Shared metric views reused by several consumers",
         "Semantic View and semantic model for natural-language access",
@@ -336,7 +336,7 @@
       "notes": [
         {
           "label": "Scope",
-          "text": "A shared foundation rather than a separate project. Work built on it is described under each project."
+          "text": "A shared foundation that the other projects build on, rather than a separate project."
         }
       ],
       "capabilityIds": [
@@ -373,10 +373,10 @@
       "id": "content-journey",
       "title": "Content Lifecycle Analytics",
       "kind": "project",
-      "status": "Implemented & launched",
-      "summary": "An analytics app that follows content from recommendation through translation and launch to performance.",
+      "status": "",
+      "summary": "An analytics app that tracks content from recommendation and translation through launch and performance reporting.",
       "problem": "Localization and content-performance data lived in different domains with different access rules, so no one view showed the whole journey.",
-      "contribution": "I built and released the app, designed its access model, and wrote the user documentation and team launch communication.",
+      "contribution": "I built and launched the app, designed how it respects existing data permissions, and wrote the team’s user guide.",
       "implementation": [
         "Next.js 16, React 19, TypeScript, Tailwind CSS and TanStack Query on Snowflake App Runtime",
         "Analytical SQL over content-performance and web/SEO data, with quarterly new / top-performer classification",
@@ -436,10 +436,10 @@
       "id": "ai-analytics-skills",
       "title": "AI Analytics Skills",
       "kind": "project",
-      "status": "Implemented & deployed",
-      "summary": "Reusable AI skills that let the team analyze localization data against one agreed set of definitions.",
+      "status": "",
+      "summary": "Reusable AI skills that help the team analyze localization data using shared metric definitions.",
       "problem": "Teammates asking AI tools for numbers got answers built on different assumptions.",
-      "contribution": "I built the skills, grounded them in the semantic model and verified queries, published them to a team catalog, and set up usage reporting.",
+      "contribution": "I built the skills around a semantic model and verified SQL queries, published them to the team catalog, and set up usage reporting.",
       "implementation": [
         "Skills for translation volume, per-language performance and efficiency analysis",
         "Semantic Model YAML and a Verified Query Repository (VQR) for grounding",
@@ -488,9 +488,9 @@
       "id": "quarterly-newsletter",
       "title": "Quarterly Newsletter",
       "kind": "project",
-      "status": "Implemented & in use",
-      "summary": "A reporting pipeline that pulls the data, generates the newsletter and runs checks before and after sending.",
-      "problem": "Assembling the quarterly newsletter by hand made the numbers hard to reproduce and easy to get wrong.",
+      "status": "",
+      "summary": "A reporting pipeline that pulls the data, generates the newsletter, and checks it before and after sending.",
+      "problem": "Manually assembling the newsletter made it hard to trace published figures back to the data used for each issue.",
       "contribution": "I built the generator and the QA steps, and packaged the editorial and data rules as a versioned agent skill.",
       "implementation": [
         "SQL extraction of localization and content metrics, frozen with point-in-time snapshots so published figures can be reproduced",
@@ -540,10 +540,10 @@
       "id": "subtitle-studio",
       "title": "Video Subtitling Pipeline",
       "kind": "project",
-      "status": "Implemented & deployed",
+      "status": "",
       "summary": "Connects transcription, translation, rule-based subtitle formatting, human review and video burn-in.",
       "problem": "Subtitling mixed AI steps, strict formatting rules and human judgment, and each was handled separately.",
-      "contribution": "I built the pipeline and the review app, separated model decisions from deterministic formatting, and packaged a self-service edition for other teams.",
+      "contribution": "I built the pipeline and browser review app. I used AI for transcription and translation and explicit rules for subtitle timing, line length, and line breaks.",
       "implementation": [
         "Transcription → LLM translation → deterministic formatting → browser review → FFmpeg burn-in",
         "Snowflake Cortex AI with Claude and GPT model fallback",
@@ -605,10 +605,10 @@
       "id": "content-search-assistant",
       "title": "Content Search Assistant",
       "kind": "project",
-      "status": "In production",
+      "status": "",
       "summary": "A multilingual Slack assistant for finding localized content.",
-      "problem": "Colleagues in different languages struggled to find the right piece of content quickly.",
-      "contribution": "I built a Slack assistant that uses keyword search first and falls back to semantic search when it finds no matches, and used query logs to reduce the share of searches that returned no results.",
+      "problem": "Colleagues needed a faster way to find localized content in their language.",
+      "contribution": "I built and operated the search pipeline, agent, and Slack app. I used query logs to reduce the share of searches that returned no results.",
       "implementation": [
         "Cortex Agent orchestration over Cortex Search services and SQL functions",
         "Keyword search first; semantic search when keyword search finds no matches",
@@ -668,17 +668,13 @@
     },
     {
       "id": "world-tour-cowork",
-      "title": "Snowflake World Tour Seoul — CoWork demo",
-      "kind": "project",
-      "status": "Live demo & technical Q&A",
-      "detailsLabel": "What I did",
-      "summary": "Demoed Snowflake CoWork and answered technical questions from visitors at the event.",
-      "problem": "Visitors needed to see an AI product in a realistic working context, not a slide.",
-      "contribution": "I gave live demos of Snowflake CoWork and answered visitors’ technical questions using practical examples.",
-      "implementation": [
-        "Customer-facing demos",
-        "Technical Q&A tied to real use cases"
-      ],
+      "title": "Snowflake World Tour Seoul — CoWork Demo",
+      "kind": "event",
+      "status": "",
+      "summary": "I gave live demos of Snowflake CoWork and answered attendees’ technical questions.",
+      "problem": "",
+      "contribution": "",
+      "implementation": [],
       "notes": [],
       "capabilityIds": [
         "enablement"
@@ -707,11 +703,11 @@
       "id": "qa-exception-planner",
       "title": "QA Exception Planner",
       "kind": "project",
-      "status": "Designed",
+      "status": "",
       "detailsLabel": "Design details",
-      "summary": "Planning how a blog translation QA pipeline should handle exceptions within explicit constraints.",
+      "summary": "A design for handling exceptions in blog translation QA, including when to hand a case to a human reviewer.",
       "problem": "Automated QA needs a defined way to handle cases it should not resolve on its own.",
-      "contribution": "I designed the evaluation scenarios and scoring criteria. The evaluation has yet to be run.",
+      "contribution": "I designed the decision rules, handoff conditions, and evaluation scenarios and criteria. The evaluation has yet to be run.",
       "implementation": [
         "Constrained planning, guardrails and human hand-off as design concerns",
         "Evaluation scenarios and criteria designed"
