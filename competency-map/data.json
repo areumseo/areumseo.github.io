@@ -719,7 +719,8 @@
       ],
       "conceptIds": [],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "snowpark",
@@ -733,7 +734,8 @@
         "backfill"
       ],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "sql",
@@ -755,7 +757,8 @@
       "aliases": [
         "query"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "typescript",
@@ -769,7 +772,8 @@
       ],
       "conceptIds": [],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "nextjs",
@@ -786,7 +790,8 @@
         "react",
         "frontend"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "tailwind",
@@ -799,7 +804,8 @@
       ],
       "conceptIds": [],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "recharts",
@@ -813,7 +819,8 @@
       "aliases": [
         "charts"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "tanstack",
@@ -831,7 +838,8 @@
         "react query",
         "cache"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "dynamic-tables",
@@ -848,7 +856,8 @@
         "precompute",
         "performance"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "snapshot-tables",
@@ -867,7 +876,8 @@
       "aliases": [
         "point-in-time"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "stored-procedures",
@@ -881,7 +891,8 @@
       ],
       "conceptIds": [],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "tasks",
@@ -901,7 +912,8 @@
         "cron",
         "orchestration"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "eai",
@@ -915,7 +927,8 @@
       "aliases": [
         "egress"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "secrets",
@@ -932,7 +945,8 @@
       "aliases": [
         "credentials"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "rest-async",
@@ -952,7 +966,8 @@
         "polling",
         "async"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "fivetran",
@@ -964,7 +979,8 @@
       ],
       "conceptIds": [],
       "aliases": [],
-      "note": "Using synced data; connector ownership is not claimed."
+      "note": "Using synced data; connector ownership is not claimed.",
+      "group": "tool"
     },
     {
       "id": "shared-metric-views",
@@ -983,7 +999,8 @@
       "aliases": [
         "metrics"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "semantic-views",
@@ -998,7 +1015,8 @@
         "semantic-layer"
       ],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "semantic-yaml",
@@ -1013,7 +1031,8 @@
         "semantic-layer"
       ],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "vqr",
@@ -1029,7 +1048,8 @@
       "aliases": [
         "VQR"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "cortex-agent",
@@ -1047,7 +1067,8 @@
         "agent",
         "llm"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "cortex-search",
@@ -1064,7 +1085,8 @@
       "aliases": [
         "semantic search"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "embeddings",
@@ -1080,7 +1102,8 @@
       "aliases": [
         "vector"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "ilike-udf",
@@ -1097,7 +1120,8 @@
       "aliases": [
         "keyword search"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "change-tracking",
@@ -1109,7 +1133,8 @@
       ],
       "conceptIds": [],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "cortex-ai-llm",
@@ -1126,7 +1151,8 @@
         "llm",
         "model"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "agent-skills",
@@ -1142,7 +1168,8 @@
       "aliases": [
         "skills"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "mcp",
@@ -1156,7 +1183,8 @@
       "aliases": [
         "model context protocol"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "notification",
@@ -1170,7 +1198,8 @@
       "aliases": [
         "email report"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "spcs",
@@ -1188,7 +1217,8 @@
         "containers",
         "deployment"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "docker",
@@ -1202,7 +1232,8 @@
       "aliases": [
         "container"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "snowflake-cli",
@@ -1218,7 +1249,8 @@
       "aliases": [
         "deploy"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "agent-studio-cli",
@@ -1230,7 +1262,8 @@
       ],
       "conceptIds": [],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "slack-bolt",
@@ -1245,7 +1278,8 @@
         "slack",
         "websocket"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "oauth",
@@ -1259,7 +1293,8 @@
         "rights"
       ],
       "aliases": [],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "rbac",
@@ -1279,7 +1314,8 @@
         "roles",
         "access"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "owner-caller",
@@ -1296,7 +1332,8 @@
         "permissions",
         "least privilege"
       ],
-      "note": null
+      "note": null,
+      "group": "snowflake"
     },
     {
       "id": "ffmpeg",
@@ -1311,7 +1348,8 @@
         "video",
         "subtitles"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "web-audio",
@@ -1326,7 +1364,8 @@
         "audio",
         "waveform"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "vitest-pytest",
@@ -1344,7 +1383,8 @@
         "tests",
         "testing"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "git",
@@ -1362,7 +1402,8 @@
         "github",
         "pull request"
       ],
-      "note": null
+      "note": null,
+      "group": "tool"
     },
     {
       "id": "semver",
@@ -1379,7 +1420,8 @@
         "release",
         "version"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "html-email",
@@ -1393,7 +1435,8 @@
       "aliases": [
         "email"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
     },
     {
       "id": "usage-logs",
@@ -1413,7 +1456,22 @@
         "logging",
         "monitoring"
       ],
-      "note": null
+      "note": null,
+      "group": "practice"
+    }
+  ],
+  "stackGroups": [
+    {
+      "id": "snowflake",
+      "name": "Snowflake platform"
+    },
+    {
+      "id": "tool",
+      "name": "Languages, frameworks & tools"
+    },
+    {
+      "id": "practice",
+      "name": "Patterns & practices"
     }
   ],
   "concepts": [

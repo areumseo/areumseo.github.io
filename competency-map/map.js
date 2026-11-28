@@ -27,6 +27,8 @@
   function capTags(ids) { ids = arr(ids).filter(function (c) { return C[c]; }).sort(function (x, y) { return AREA_ORDER.indexOf(C[x].areaId) - AREA_ORDER.indexOf(C[y].areaId); }); return tags(ids.map(function (c) { return C[c].name; }), ids.map(function (c) { return 'a-' + C[c].areaId; })); }
   // Break area names onto two lines before the last word, so every header wraps the same way.
   function twoLines(name) { var w = String(name).split(' '); return w.length > 1 ? esc(w.slice(0, -1).join(' ')) + '<br>' + esc(w[w.length - 1]) : esc(name); }
+  var GROUP_ORDER = ['snowflake', 'tool', 'practice'];
+  function stackTags(ids) { ids = arr(ids).filter(function (s) { return S[s]; }).sort(function (x, y) { return GROUP_ORDER.indexOf(S[x].group) - GROUP_ORDER.indexOf(S[y].group); }); return tags(ids.map(function (s) { return S[s].name; }), ids.map(function (s) { return 's-' + (S[s].group || 'tool'); })); }
   function norm(s) { return String(s || '').toLowerCase(); }
   function projectAreas(p) {
     var a = {};
@@ -53,7 +55,6 @@
   }
 
   function projectCard(p) {
-    var stack = arr(p.stackIds).filter(function (s) { return S[s]; }).map(function (s) { return S[s].name; });
     var head = '<article class="card" id="project-' + esc(p.id) + '"><h3>' + esc(p.title) + '</h3><p class="summary">' + esc(p.summary) + '</p>';
     if (!p.contribution) return head + capTags(p.capabilityIds) + '</article>';
     return head +
@@ -61,7 +62,7 @@
       capTags(p.capabilityIds) +
       '<details class="more"><summary>' + esc(p.detailsLabel || 'Implementation details') + '</summary><div class="more-body">' +
       '<div><h4>Implementation</h4>' + list(p.implementation) + '</div>' +
-      (stack.length ? '<div><h4>Stack</h4>' + tags(stack) + '</div>' : '') +
+      (arr(p.stackIds).length ? '<div><h4>Stack</h4>' + stackTags(p.stackIds) + '</div>' : '') +
       arr(p.notes).map(function (n) { return '<div><h4>' + esc(n.label || 'Note') + '</h4><p class="note">' + esc(n.text || n) + '</p></div>'; }).join('') +
       '</div></details></article>';
   }
@@ -107,6 +108,11 @@
     return norm(parts.join(' '));
   }
 
+  function renderStackLegend() {
+    var el = $('#stack-legend'); if (!el || !arr(D.stackGroups).length) return;
+    el.innerHTML = D.stackGroups.map(function (g) { return '<li><span class="tag s-' + esc(g.id) + '">' + esc(g.name) + '</span></li>'; }).join('');
+  }
+
   function renderStack() {
     var q = norm($('#stack-q').value).trim();
     var items = D.stack.filter(function (s) {
@@ -122,7 +128,7 @@
     $('#stack-list').innerHTML = items.map(function (s) {
       var projs = arr(s.projectIds).filter(function (id) { return P[id]; }).map(function (id) { return P[id].title; });
       var cons = arr(s.conceptIds).filter(function (id) { return K[id]; }).map(function (id) { return K[id].name; });
-      return '<details class="stack-item"><summary><span class="stack-name">' + esc(s.name) + '</span><span class="stack-use">' + esc(s.use) + '</span></summary>' +
+      return '<details class="stack-item"><summary><span class="stack-name"><span class="area-dot s-' + esc(s.group || 'tool') + '" aria-hidden="true"></span>' + esc(s.name) + '</span><span class="stack-use">' + esc(s.use) + '</span></summary>' +
         '<div class="stack-body"><div><b>Capability</b>' + esc(s.capability) + '</div>' +
         (projs.length ? '<div><b>Projects</b>' + esc(projs.join(', ')) + '</div>' : '') +
         (cons.length ? '<div><b>Concepts</b>' + esc(cons.join(', ')) + '</div>' : '') +
@@ -210,13 +216,13 @@
     D.concepts.forEach(function (k) { K[k.id] = k; });
     D.areas.forEach(function (a) { A[a.id] = a; AREA_ORDER.push(a.id); });
     if (D.meta.updatedAt) $('#footer-updated').textContent = 'Seoul · KR · Updated ' + D.meta.updatedAt;
-    renderAreas(); renderProjectFilter(); renderProjects(); renderMatrix(); renderStack(); renderArch(); renderConcepts();
+    renderAreas(); renderProjectFilter(); renderProjects(); renderMatrix(); renderStackLegend(); renderStack(); renderArch(); renderConcepts();
     bind(); spy();
     if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261128f').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261128g').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();
