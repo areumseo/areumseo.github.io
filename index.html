@@ -545,7 +545,11 @@
       background: var(--bg2);
     }
 
-    .tag.tech { color: var(--accent); border-color: rgba(201,75,42,0.3); background: rgba(201,75,42,0.05); }
+    /* Tech tags, grouped as on the competency map */
+    .tag.s-tool { color: var(--ink2); border-color: transparent; }
+    .tag.s-snowflake { color: #0b6f99; border-color: transparent; background: #e2f3fa; }
+    .tag.s-claude { color: #b04a1f; border-color: transparent; background: #fbe9df; }
+    .tag.s-practice { color: var(--ink3); background: transparent; }
 
     .project-link {
       display: flex;
@@ -958,14 +962,14 @@
               <div class="project-note"><span class="project-note-label">Iteration</span><span>Started in May 2026 as a Streamlit prototype, then a FastAPI backend and a Flutter app, and now this web app. In October it widened from running shoes to everyday comfort shoes. An in-app feedback inbox, a note plus an optional screenshot, collects what people actually run into.</span></div>
             </div>
             <div class="project-tags">
-              <span class="tag tech">TypeScript</span>
-              <span class="tag tech">Vite</span>
-              <span class="tag tech">Python</span>
-              <span class="tag tech">FastAPI</span>
-              <span class="tag tech">PostgreSQL</span>
-              <span class="tag tech">Claude</span>
-              <span class="tag">Render</span>
-              <span class="tag">Web</span>
+              <span class="tag s-claude">Claude</span>
+              <span class="tag s-tool">TypeScript</span>
+              <span class="tag s-tool">Vite</span>
+              <span class="tag s-tool">Python</span>
+              <span class="tag s-tool">FastAPI</span>
+              <span class="tag s-tool">PostgreSQL</span>
+              <span class="tag s-tool">Render</span>
+              <span class="tag s-practice">Web</span>
             </div>
           </div>
           <div class="project-link">
@@ -985,13 +989,13 @@
               <div class="project-note"><span class="project-note-label">Iteration</span><span>Six tagged releases between Sept 28 and Oct 5 (v0.1.2 to v0.1.7).</span></div>
             </div>
             <div class="project-tags">
-              <span class="tag tech">Flutter</span>
-              <span class="tag tech">Python</span>
-              <span class="tag tech">FastAPI</span>
-              <span class="tag tech">PostgreSQL</span>
-              <span class="tag tech">Claude</span>
-              <span class="tag">Render</span>
-              <span class="tag">Web</span>
+              <span class="tag s-claude">Claude</span>
+              <span class="tag s-tool">Flutter</span>
+              <span class="tag s-tool">Python</span>
+              <span class="tag s-tool">FastAPI</span>
+              <span class="tag s-tool">PostgreSQL</span>
+              <span class="tag s-tool">Render</span>
+              <span class="tag s-practice">Web</span>
             </div>
           </div>
           <div class="project-link">
@@ -1005,11 +1009,11 @@
             <h3>Alliegent</h3>
             <p>A personal AI agent that manages weekly schedules, tracks projects, and reports to Discord. Runs a Discord bot and task scheduler in a single asyncio loop — automating daily briefs, AI news digests, overdue alerts, and weekly reviews. Mention it in chat to add tasks or check your schedule in Korean or English.</p>
             <div class="project-tags">
-              <span class="tag tech">Python</span>
-              <span class="tag tech">Claude</span>
-              <span class="tag tech">Notion API</span>
-              <span class="tag">Discord</span>
-              <span class="tag">Fly.io</span>
+              <span class="tag s-claude">Claude</span>
+              <span class="tag s-tool">Python</span>
+              <span class="tag s-tool">Notion API</span>
+              <span class="tag s-tool">Discord</span>
+              <span class="tag s-tool">Fly.io</span>
             </div>
           </div>
           <div class="project-link"><a href="https://github.com/areumseo/alliegent" target="_blank">GitHub →</a></div>
@@ -1024,11 +1028,11 @@
               <div class="project-note"><span class="project-note-label">Iteration</span><span>Built in a day, then fixed what real phones exposed: with no viewport tag they showed the desktop layout, and the game-over panel didn&rsquo;t fit a 120px-tall canvas, so it now opens below the canvas on small screens.</span></div>
             </div>
             <div class="project-tags">
-              <span class="tag tech">Canvas 2D</span>
-              <span class="tag tech">JavaScript</span>
-              <span class="tag tech">Claude Code</span>
-              <span class="tag">KO / EN</span>
-              <span class="tag">GitHub Pages</span>
+              <span class="tag s-claude">Claude Code</span>
+              <span class="tag s-tool">Canvas 2D</span>
+              <span class="tag s-tool">JavaScript</span>
+              <span class="tag s-tool">GitHub Pages</span>
+              <span class="tag s-practice">KO / EN</span>
             </div>
           </div>
           <div class="project-link">
@@ -1053,10 +1057,10 @@
         <div class="featured-ko" lang="ko">데이터는 모였는데 업무는 왜 파편화되어 있을까?</div>
         <p>A practical case study of designing and deploying workflow-centric enterprise applications using Snowflake App Runtime, connecting fragmented operational data with content performance and business decision-making.</p>
         <div class="project-tags">
-          <span class="tag tech">Data Intelligence</span>
-          <span class="tag tech">Solution Architecture</span>
-          <span class="tag tech">Snowflake App Runtime</span>
-          <span class="tag tech">Enterprise Applications</span>
+          <span class="tag s-snowflake">Snowflake App Runtime</span>
+          <span class="tag s-practice">Data Intelligence</span>
+          <span class="tag s-practice">Solution Architecture</span>
+          <span class="tag s-practice">Enterprise Applications</span>
         </div>
         <a class="featured-link" href="https://snowflake-kr.medium.com/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%8A%94-%EB%AA%A8%EC%98%80%EB%8A%94%EB%8D%B0-%EC%97%85%EB%AC%B4%EB%8A%94-%EC%99%9C-%ED%8C%8C%ED%8E%B8%ED%99%94%EB%90%98%EC%96%B4-%EC%9E%88%EC%9D%84%EA%B9%8C-8be6d6f34956" target="_blank" rel="noopener">Read article (Korean) →</a>
       </article>
