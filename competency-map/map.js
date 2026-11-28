@@ -25,6 +25,8 @@
   function list(items) { items = arr(items); return items.length ? '<ul>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : ''; }
   function tags(names, cls) { return names.length ? '<ul class="tags">' + names.map(function (n, i) { return '<li><span class="tag' + (cls && cls[i] ? ' ' + cls[i] : '') + '">' + esc(n) + '</span></li>'; }).join('') + '</ul>' : ''; }
   function capTags(ids) { ids = arr(ids).filter(function (c) { return C[c]; }).sort(function (x, y) { return AREA_ORDER.indexOf(C[x].areaId) - AREA_ORDER.indexOf(C[y].areaId); }); return tags(ids.map(function (c) { return C[c].name; }), ids.map(function (c) { return 'a-' + C[c].areaId; })); }
+  // Break area names onto two lines before the last word, so every header wraps the same way.
+  function twoLines(name) { var w = String(name).split(' '); return w.length > 1 ? esc(w.slice(0, -1).join(' ')) + '<br>' + esc(w[w.length - 1]) : esc(name); }
   function norm(s) { return String(s || '').toLowerCase(); }
   function projectAreas(p) {
     var a = {};
@@ -75,7 +77,7 @@
   // 03 ─ matrix
   function renderMatrix() {
     $('#matrix-legend').innerHTML = Object.keys(MARKS).map(function (k) { return '<li><strong aria-hidden="true">' + k + '</strong>' + esc(MARKS[k]) + '</li>'; }).join('');
-    var head = '<tr><th scope="col">Project</th>' + D.areas.map(function (a) { return '<th scope="col"><span class="area-dot a-' + esc(a.id) + '" aria-hidden="true"></span>' + esc(a.name) + '</th>'; }).join('') + '</tr>';
+    var head = '<tr><th scope="col">Project</th>' + D.areas.map(function (a) { return '<th scope="col"><span class="area-dot a-' + esc(a.id) + '" aria-hidden="true"></span>' + twoLines(a.name) + '</th>'; }).join('') + '</tr>';
     var rows = D.projects.map(function (p) {
       return '<tr><th scope="row"><button type="button" class="row-btn" aria-expanded="false" data-row="' + esc(p.id) + '">' + esc(p.title) + '</button></th>' +
         D.areas.map(function (a) {
@@ -214,7 +216,7 @@
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261128d').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261128f').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();
