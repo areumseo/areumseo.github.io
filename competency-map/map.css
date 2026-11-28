@@ -27,6 +27,8 @@
   --a-data: #00799f;
   --a-app: #9a5b00;
   --a-ops: #2f6b45;
+  --s-snowflake: #0b6f99;
+  --s-snowflake-bg: #e2f3fa;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -80,6 +82,11 @@ nav[aria-label="Site"] { position: sticky; top: 0; z-index: 50; background: var(
 .tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; background: var(--bg2); color: var(--ink2); padding: 2px 8px; border-radius: 2px; display: inline-block; }
 .tag.a-ai, .tag.a-data, .tag.a-app, .tag.a-ops { color: var(--ac); background: color-mix(in srgb, var(--ac) 9%, var(--bg)); }
 .a-ai { --ac: var(--a-ai); } .a-data { --ac: var(--a-data); } .a-app { --ac: var(--a-app); } .a-ops { --ac: var(--a-ops); }
+.tag.s-snowflake { color: var(--s-snowflake); background: var(--s-snowflake-bg); }
+.tag.s-practice { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+.s-snowflake { --ac: #29b5e8; } .s-tool { --ac: var(--ink3); } .s-practice { --ac: transparent; }
+.area-dot.s-practice { box-shadow: inset 0 0 0 1px var(--ink3); }
+.stack-legend { margin-bottom: 14px; }
 .area-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ac); margin-right: 8px; vertical-align: middle; }
 .area h3 .area-dot { width: 10px; height: 10px; margin-right: 10px; position: relative; top: -3px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
