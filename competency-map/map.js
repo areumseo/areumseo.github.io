@@ -11,7 +11,7 @@
   var KIND = { ai: 'AI step', rule: 'Rule-based step', human: 'Human review', data: 'Data', app: 'Application' };
   var LEVEL = { direct: 'Used in this project', related: 'Related concept', design: 'Considered in design', unconfirmed: 'To be confirmed' };
 
-  var D, P = {}, C = {}, S = {}, K = {}, A = {};
+  var D, P = {}, C = {}, S = {}, K = {}, A = {}, AREA_ORDER = [];
   var areaFilter = 'all';
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -23,7 +23,8 @@
   }
   function arr(x) { return Array.isArray(x) ? x : []; }
   function list(items) { items = arr(items); return items.length ? '<ul>' + items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : ''; }
-  function tags(names) { return names.length ? '<ul class="tags">' + names.map(function (n) { return '<li><span class="tag">' + esc(n) + '</span></li>'; }).join('') + '</ul>' : ''; }
+  function tags(names, cls) { return names.length ? '<ul class="tags">' + names.map(function (n, i) { return '<li><span class="tag' + (cls && cls[i] ? ' ' + cls[i] : '') + '">' + esc(n) + '</span></li>'; }).join('') + '</ul>' : ''; }
+  function capTags(ids) { ids = arr(ids).filter(function (c) { return C[c]; }).sort(function (x, y) { return AREA_ORDER.indexOf(C[x].areaId) - AREA_ORDER.indexOf(C[y].areaId); }); return tags(ids.map(function (c) { return C[c].name; }), ids.map(function (c) { return 'a-' + C[c].areaId; })); }
   function norm(s) { return String(s || '').toLowerCase(); }
   function projectAreas(p) {
     var a = {};
@@ -35,8 +36,8 @@
   // 01 ─ capability overview
   function renderAreas() {
     $('#area-grid').innerHTML = D.areas.map(function (a) {
-      var caps = D.capabilities.filter(function (c) { return c.areaId === a.id; }).map(function (c) { return c.name; });
-      return '<article class="area"><h3>' + esc(a.name) + '</h3><p>' + esc(a.summary) + '</p>' + tags(caps) +
+      var caps = D.capabilities.filter(function (c) { return c.areaId === a.id; }).map(function (c) { return c.id; });
+      return '<article class="area a-' + esc(a.id) + '"><h3><span class="area-dot" aria-hidden="true"></span>' + esc(a.name) + '</h3><p>' + esc(a.summary) + '</p>' + capTags(caps) +
         '<p class="area-projects"><button type="button" class="btn-link" data-area="' + esc(a.id) + '">See examples</button></p></article>';
     }).join('');
   }
@@ -45,18 +46,17 @@
   function renderProjectFilter() {
     var opts = [['all', 'All']].concat(D.areas.map(function (a) { return [a.id, a.name]; }));
     $('#project-filter').innerHTML = opts.map(function (o) {
-      return '<button type="button" class="chip" data-filter="' + esc(o[0]) + '" aria-pressed="' + (areaFilter === o[0]) + '">' + esc(o[1]) + '</button>';
+      return '<button type="button" class="chip" data-filter="' + esc(o[0]) + '" aria-pressed="' + (areaFilter === o[0]) + '">' + (o[0] !== 'all' ? '<span class="area-dot a-' + esc(o[0]) + '" aria-hidden="true"></span>' : '') + esc(o[1]) + '</button>';
     }).join('');
   }
 
   function projectCard(p) {
-    var caps = arr(p.capabilityIds).filter(function (c) { return C[c]; }).map(function (c) { return C[c].name; });
     var stack = arr(p.stackIds).filter(function (s) { return S[s]; }).map(function (s) { return S[s].name; });
     var head = '<article class="card" id="project-' + esc(p.id) + '"><h3>' + esc(p.title) + '</h3><p class="summary">' + esc(p.summary) + '</p>';
-    if (!p.contribution) return head + tags(caps) + '</article>';
+    if (!p.contribution) return head + capTags(p.capabilityIds) + '</article>';
     return head +
       '<dl><div><dt>Problem</dt><dd>' + esc(p.problem) + '</dd></div><div><dt>My contribution</dt><dd>' + esc(p.contribution) + '</dd></div></dl>' +
-      tags(caps) +
+      capTags(p.capabilityIds) +
       '<details class="more"><summary>' + esc(p.detailsLabel || 'Implementation details') + '</summary><div class="more-body">' +
       '<div><h4>Implementation</h4>' + list(p.implementation) + '</div>' +
       (stack.length ? '<div><h4>Stack</h4>' + tags(stack) + '</div>' : '') +
@@ -75,7 +75,7 @@
   // 03 ─ matrix
   function renderMatrix() {
     $('#matrix-legend').innerHTML = Object.keys(MARKS).map(function (k) { return '<li><strong aria-hidden="true">' + k + '</strong>' + esc(MARKS[k]) + '</li>'; }).join('');
-    var head = '<tr><th scope="col">Project</th>' + D.areas.map(function (a) { return '<th scope="col">' + esc(a.name) + '</th>'; }).join('') + '</tr>';
+    var head = '<tr><th scope="col">Project</th>' + D.areas.map(function (a) { return '<th scope="col"><span class="area-dot a-' + esc(a.id) + '" aria-hidden="true"></span>' + esc(a.name) + '</th>'; }).join('') + '</tr>';
     var rows = D.projects.map(function (p) {
       return '<tr><th scope="row"><button type="button" class="row-btn" aria-expanded="false" data-row="' + esc(p.id) + '">' + esc(p.title) + '</button></th>' +
         D.areas.map(function (a) {
@@ -206,7 +206,7 @@
     D.capabilities.forEach(function (c) { C[c.id] = c; });
     D.stack.forEach(function (s) { S[s.id] = s; });
     D.concepts.forEach(function (k) { K[k.id] = k; });
-    D.areas.forEach(function (a) { A[a.id] = a; });
+    D.areas.forEach(function (a) { A[a.id] = a; AREA_ORDER.push(a.id); });
     if (D.meta.updatedAt) $('#footer-updated').textContent = 'Seoul · KR · Updated ' + D.meta.updatedAt;
     renderAreas(); renderProjectFilter(); renderProjects(); renderMatrix(); renderStack(); renderArch(); renderConcepts();
     bind(); spy();
@@ -214,7 +214,7 @@
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261128c').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261128d').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();
