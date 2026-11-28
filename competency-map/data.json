@@ -667,39 +667,6 @@
       }
     },
     {
-      "id": "world-tour-cowork",
-      "title": "Snowflake World Tour Seoul — CoWork Demo",
-      "kind": "event",
-      "status": "",
-      "summary": "I gave live demos of Snowflake CoWork and answered attendees’ technical questions.",
-      "problem": "",
-      "contribution": "",
-      "implementation": [],
-      "notes": [],
-      "capabilityIds": [
-        "enablement"
-      ],
-      "stackIds": [],
-      "areaMarks": {
-        "ai": {
-          "mark": "△",
-          "note": "Demoed and explained an AI product."
-        },
-        "data": {
-          "mark": "—",
-          "note": null
-        },
-        "app": {
-          "mark": "—",
-          "note": null
-        },
-        "ops": {
-          "mark": "△",
-          "note": "Technical enablement and customer communication."
-        }
-      }
-    },
-    {
       "id": "qa-exception-planner",
       "title": "QA Exception Planner",
       "kind": "project",
