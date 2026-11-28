@@ -31,7 +31,6 @@
     Object.keys(p.areaMarks || {}).forEach(function (k) { if (p.areaMarks[k].mark === '●') a[k] = 1; });
     return Object.keys(a);
   }
-  function statusClass(s) { return /design/i.test(s) ? 'designed' : (/scope/i.test(s) ? 'scope' : ''); }
 
   // 01 ─ capability overview
   function renderAreas() {
@@ -53,10 +52,9 @@
   function projectCard(p) {
     var caps = arr(p.capabilityIds).filter(function (c) { return C[c]; }).map(function (c) { return C[c].name; });
     var stack = arr(p.stackIds).filter(function (s) { return S[s]; }).map(function (s) { return S[s].name; });
-    return '<article class="card" id="project-' + esc(p.id) + '">' +
-      '<div class="card-meta"><span class="status ' + statusClass(p.status) + '">' + esc(p.status) + '</span>' +
-      (p.kind === 'foundation' ? '<span class="kind">Shared foundation</span>' : '') + '</div>' +
-      '<h3>' + esc(p.title) + '</h3><p class="summary">' + esc(p.summary) + '</p>' +
+    var head = '<article class="card" id="project-' + esc(p.id) + '"><h3>' + esc(p.title) + '</h3><p class="summary">' + esc(p.summary) + '</p>';
+    if (!p.contribution) return head + tags(caps) + '</article>';
+    return head +
       '<dl><div><dt>Problem</dt><dd>' + esc(p.problem) + '</dd></div><div><dt>My contribution</dt><dd>' + esc(p.contribution) + '</dd></div></dl>' +
       tags(caps) +
       '<details class="more"><summary>' + esc(p.detailsLabel || 'Implementation details') + '</summary><div class="more-body">' +
@@ -216,7 +214,7 @@
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261128b').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261128c').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();
