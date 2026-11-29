@@ -203,7 +203,8 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 .patterns { margin-top: 20px; }
 .patterns h3 { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 500; margin-bottom: 6px; }
 .patterns ul { list-style: none; padding: 0; }
-.patterns li { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
+.patterns li { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink2); }
+.patterns strong { font-weight: 500; color: var(--ink); }
 
 /* ── 06 CONCEPTS ── */
 .concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--rule); }
