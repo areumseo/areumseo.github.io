@@ -173,8 +173,15 @@
     }
 
     @media (max-width: 640px) {
-      .hero-inner { flex-direction: column-reverse; align-items: center; }
-      .hero-portrait { width: 180px; }
+      /* Mobile order: eyebrow → heading → What I do → demo clip → Currently */
+      .hero { display: flex; flex-direction: column; padding-top: 40px; }
+      .hero .hero-inner, .hero .hero-content, .hero .hero-sub { display: contents; }
+      .hero .hero-eyebrow { order: 1; margin-bottom: 20px; }
+      .hero h1 { order: 2; }
+      .hero .hero-sub-item:first-child { order: 3; margin-top: 28px; padding: 20px 0; border-top: 1px solid var(--rule); }
+      .hero .hero-portrait { order: 4; width: 180px; align-self: center; margin: 4px 0 28px; }
+      .hero .hero-sub-item:last-child { order: 5; padding: 20px 0; border-top: 1px solid var(--rule); }
+      .hero .home-feature { order: 6; }
     }
 
     .hero-eyebrow {
@@ -499,24 +506,24 @@
     }
 
     .project-body p {
-      font-size: 0.9rem;
-      color: var(--ink3);
-      line-height: 1.6;
-      max-width: 520px;
+      font-size: 1rem;
+      color: var(--ink2);
+      line-height: 1.65;
+      max-width: 580px;
     }
 
     .project-notes {
       display: grid;
       gap: 10px;
-      margin-top: 16px;
-      max-width: 520px;
+      margin-top: 18px;
+      max-width: 580px;
     }
 
     .project-note {
       display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 12px;
-      font-size: 0.84rem;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      font-size: 0.9rem;
       line-height: 1.55;
       color: var(--ink2);
     }
@@ -793,12 +800,57 @@
       opacity: 1;
       transform: none;
     }
+    .nav-toggle { display: none; }
+
     @media (max-width: 640px) {
       .nav-tag { display: none; }
-      .nav-inner { gap: 14px; }
-      .nav-menu { gap: 14px; font-size: 0.82rem; overflow-x: auto; scrollbar-width: none; }
-      .nav-menu { min-width: 0; }
-      .nav-menu li, .brand { flex: none; white-space: nowrap; }
+      .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'DM Mono', monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: none;
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+      .nav-toggle-icon { position: relative; width: 12px; height: 8px; }
+      .nav-toggle-icon::before,
+      .nav-toggle-icon::after {
+        content: '';
+        position: absolute;
+        left: 0; right: 0;
+        height: 1px;
+        background: currentColor;
+        transition: transform 0.2s ease, top 0.2s ease;
+      }
+      .nav-toggle-icon::before { top: 0; }
+      .nav-toggle-icon::after { top: 7px; }
+      nav.open .nav-toggle-icon::before { top: 4px; transform: rotate(45deg); }
+      nav.open .nav-toggle-icon::after { top: 4px; transform: rotate(-45deg); }
+      .nav-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 4px clamp(20px, 5vw, 60px) 12px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
+        font-size: 1rem;
+        color: var(--ink2);
+      }
+      nav.open .nav-menu { display: flex; }
+      .nav-menu li + li { border-top: 1px solid var(--rule); }
+      .nav-menu a { display: block; padding: 12px 0; }
     }
   </style>
 </head>
@@ -808,13 +860,16 @@
   <nav>
     <div class="nav-inner">
       <a class="brand" href="#top">areum seo</a>
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="nav-menu">
         <li><a href="#about">about</a></li>
         <li><a href="#projects">side projects</a></li>
         <li><a href="#work">work</a></li>
         <li><a href="competency-map/">competencies</a></li>
         <li><a href="#contact">contact</a></li>
       </ul>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>Menu
+      </button>
       <a href="https://www.snowflake.com/ko/" target="_blank" class="nav-tag">@ Snowflake</a>
     </div>
   </nav>
@@ -861,13 +916,13 @@
       <div class="hero-sub-item">
         <div class="hero-sub-label">What I do</div>
         <div class="hero-sub-text">
-          I sit between language and systems — building enterprise AI, running localization operations, and shipping the tools that connect them. LLM evaluation, RAG, agentic workflows, and governed analytics, grounded in applied linguistics.
+          I turn multilingual content and scattered operational data into tools people can use: checks that keep AI output accurate, search that answers from internal knowledge, and dashboards that tie content to results.
         </div>
       </div>
       <div class="hero-sub-item">
         <div class="hero-sub-label">Currently</div>
         <div class="hero-sub-text">
-          Localization Project Manager at Snowflake &mdash; building AI-driven content operations across LLM evaluation, RAG, and data intelligence. Most recently on the floor demoing CoWork at Snowflake World Tour Seoul.
+          Localization Project Manager at Snowflake, where I build the AI and data tooling behind our content operations. Most recently on the floor demoing CoWork at Snowflake World Tour Seoul.
         </div>
       </div>
     </div>
@@ -959,10 +1014,10 @@
           <div class="project-num">01</div>
           <div class="project-body">
             <h3>Find Your Sole</h3>
-            <p>A personalized shoe recommendation service for running shoes and everyday comfort shoes. Answer a few questions about your feet, lifestyle, and budget, and get matched with shoes that fit, each explained by AI. A responsive web app that works well on both desktop and mobile, in Korean and English. Built mainly with Claude Code, with Codex as a second pair of eyes.</p>
+            <p>A web app that recommends running and everyday comfort shoes from a few questions about your feet, lifestyle, and budget. Every match comes with an AI explanation of why it fits you, in Korean or English.</p>
             <div class="project-notes">
               <div class="project-note"><span class="project-note-label">Problem</span><span>Choosing a shoe means weighing arch, pronation, terrain, mileage, and budget all at once.</span></div>
-              <div class="project-note"><span class="project-note-label">Iteration</span><span>Started in May 2026 as a Streamlit prototype, then a FastAPI backend and a Flutter app, and now this web app. In October it widened from running shoes to everyday comfort shoes. An in-app feedback inbox, a note plus an optional screenshot, collects what people actually run into.</span></div>
+              <div class="project-note"><span class="project-note-label">Iteration</span><span>Started in May 2026 as a Streamlit prototype, then a FastAPI backend and a Flutter app, and now this web app. In October it widened from running shoes to everyday comfort shoes. An in-app feedback inbox, a note plus an optional screenshot, collects what people actually run into. Built mainly with Claude Code, with Codex as a second pair of eyes.</span></div>
             </div>
             <div class="project-tags">
               <span class="tag s-claude">Claude</span>
@@ -985,11 +1040,12 @@
           <div class="project-num">02</div>
           <div class="project-body">
             <h3>Stockpulse Select</h3>
-            <p>A dashboard for discovering, comparing and keeping an eye on Korean and US stocks and ETFs. Claude proposes candidates and writes short notes, but prices, returns and market caps come from Naver Finance data, and candidates whose tickers can&rsquo;t be resolved are dropped. Compare up to four stocks or ETFs on normalized performance, volatility and drawdown, with an AI reading of the trade-off and a what-if simulation drawn from three years of daily closes. A home screen summarizes the market: indices, FX and rates, and an AI brief written twice a day. Runs in the browser on desktop and mobile, in Korean and English. Sign-in is invite-only while it&rsquo;s a prototype. Built the same way: mainly Claude Code, with some Codex.</p>
+            <p>A dashboard for discovering, comparing and tracking Korean and US stocks and ETFs. Claude suggests candidates and writes the notes, but every price, return and market cap comes from Naver Finance data, and any ticker it can&rsquo;t resolve is dropped.</p>
             <div class="project-notes">
               <div class="project-note"><span class="project-note-label">Problem</span><span>An AI that finds stocks can just as easily invent a ticker or a return.</span></div>
+              <div class="project-note"><span class="project-note-label">Features</span><span>Compare up to four stocks or ETFs on normalized performance, volatility and drawdown, with an AI reading of the trade-off and a what-if simulation over three years of daily closes. A home screen covers indices, FX, rates and an AI market brief written twice a day.</span></div>
               <div class="project-note"><span class="project-note-label">Evaluation & guardrails</span><span>AI notes containing figures or hype language are held back. New ETF listings require a confirmed listing date. A fund without enough history shows &ldquo;&mdash;&rdquo; instead of a return over a shorter window.</span></div>
-              <div class="project-note"><span class="project-note-label">Iteration</span><span>Six tagged releases between Sept 28 and Oct 5 (v0.1.2 to v0.1.7).</span></div>
+              <div class="project-note"><span class="project-note-label">Iteration</span><span>Six tagged releases between Sept 28 and Oct 5 (v0.1.2 to v0.1.7). Runs in the browser on desktop and mobile, in Korean and English, with invite-only sign-in while it&rsquo;s a prototype. Built mainly with Claude Code, with some Codex.</span></div>
             </div>
             <div class="project-tags">
               <span class="tag s-claude">Claude</span>
@@ -1138,6 +1194,20 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    (function () {
+      const nav = document.querySelector('nav');
+      const btn = nav.querySelector('.nav-toggle');
+      function setOpen(open) {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+      nav.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+      document.addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
+    })();
 
     // Fade-up on scroll
     const observer = new IntersectionObserver((entries) => {
