@@ -1679,7 +1679,7 @@
       "id": "multi-stage",
       "name": "Multi-stage vs. hybrid retrieval",
       "definition": "Multi-stage retrieval runs search steps in sequence under conditions; hybrid retrieval combines results from different methods.",
-      "inPractice": "The content search assistant is multi-stage: keyword first, semantic only when keyword finds nothing. It does not fuse or rerank results.",
+      "inPractice": "Content Search Assistant is multi-stage: keyword first, semantic only when keyword finds nothing. It does not fuse or rerank results.",
       "projectLinks": [
         {
           "projectId": "content-search-assistant",
@@ -1737,7 +1737,7 @@
       "id": "eval-vs-test",
       "name": "Software testing and AI evaluation",
       "definition": "Tests check code behavior against expected outputs; evaluations judge model or agent behavior against criteria.",
-      "inPractice": "I used regression tests for subtitle formatting and unit tests for the analytics app. I designed evaluation scenarios for the QA exception planner.",
+      "inPractice": "I used regression tests for subtitle formatting and unit tests for Content Lifecycle Analytics. I designed evaluation scenarios for QA Exception Planner.",
       "projectLinks": [
         {
           "projectId": "subtitle-studio",
@@ -1785,7 +1785,7 @@
       "id": "hitl",
       "name": "Human-in-the-loop",
       "definition": "Designing where a person reviews or decides within an automated flow.",
-      "inPractice": "Subtitle drafts go through browser review before burn-in; the QA exception planner defines hand-off to a person as a design concern.",
+      "inPractice": "Subtitle drafts go through browser review before burn-in; QA Exception Planner defines hand-off to a person as a design concern.",
       "projectLinks": [
         {
           "projectId": "subtitle-studio",
@@ -1846,7 +1846,7 @@
       "id": "rights",
       "name": "Authentication, authorization and execution rights",
       "definition": "Who someone is; what they may do; and whose privileges a procedure runs with.",
-      "inPractice": "OAuth and secrets for service auth, RBAC for apps, and an analytics app designed to respect existing data permissions across sources.",
+      "inPractice": "OAuth and secrets for service auth, RBAC for apps, and Content Lifecycle Analytics, designed to respect existing data permissions across sources.",
       "projectLinks": [
         {
           "projectId": "content-journey",
@@ -1910,7 +1910,7 @@
       "id": "zero-result",
       "name": "Zero-result rate",
       "definition": "The share of searches that return no results.",
-      "inPractice": "It shows how often a search returns nothing. I used it to find and fix gaps in the content search assistant; it does not measure whether results are accurate or relevant.",
+      "inPractice": "It shows how often a search returns nothing. I used it to find and fix gaps in Content Search Assistant; it does not measure whether results are accurate or relevant.",
       "projectLinks": [
         {
           "projectId": "content-search-assistant",
@@ -1946,7 +1946,7 @@
   "architectures": [
     {
       "id": "loc",
-      "title": "Localization data & analytics",
+      "title": "Localization Data & Analytics",
       "description": "How translation-operations data becomes one set of shared metrics.",
       "lanes": [
         {
@@ -2012,7 +2012,7 @@
     },
     {
       "id": "search",
-      "title": "Content search assistant",
+      "title": "Content Search Assistant",
       "description": "Request path, search-data path and improvement loop.",
       "lanes": [
         {
@@ -2089,7 +2089,7 @@
     },
     {
       "id": "subtitle",
-      "title": "Subtitle pipeline",
+      "title": "Video Subtitling Pipeline",
       "description": "Where AI, rules and people each take over.",
       "lanes": [
         {
@@ -2128,7 +2128,7 @@
     },
     {
       "id": "journey",
-      "title": "Content analytics app",
+      "title": "Content Lifecycle Analytics",
       "description": "From several sources to one app, respecting existing data permissions.",
       "lanes": [
         {
@@ -2164,7 +2164,7 @@
   ],
   "patterns": [
     {
-      "pair": "Phrase ingestion & Video Subtitling Pipeline",
+      "pair": "Phrase TMS Ingestion Pipeline & Video Subtitling Pipeline",
       "concepts": "external jobs, failure handling, re-runs"
     },
     {
@@ -2172,7 +2172,7 @@
       "concepts": "SQL results, caching, UI states"
     },
     {
-      "pair": "Newsletter & Shared Metrics",
+      "pair": "Quarterly Newsletter & Shared Metrics",
       "concepts": "as-of dates, reproducibility, metric definitions"
     }
   ]

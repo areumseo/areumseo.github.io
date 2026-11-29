@@ -179,7 +179,7 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 
 /* ── 05 ARCHITECTURE ── */
 .arch { border: 1px solid var(--rule); border-radius: 4px; background: #fbf9f4; margin-bottom: 14px; }
-.arch > summary { cursor: pointer; padding: 16px 20px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.arch > summary { cursor: pointer; padding: 16px 20px; list-style: none; display: grid; grid-template-columns: 19rem 1fr auto; gap: 12px 20px; align-items: baseline; }
 .arch > summary::-webkit-details-marker { display: none; }
 .arch > summary h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.3rem; }
 .arch > summary span { font-size: 0.86rem; color: var(--ink3); }
@@ -187,7 +187,7 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 .arch[open] > summary::after { content: '−'; }
 .arch-body { padding: 0 20px 18px; }
 .lane { margin-top: 12px; }
-.lane-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); margin-bottom: 6px; }
+.lane-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
 /* Equal-size boxes: every lane in a diagram uses the same number of columns (--cols, set per diagram). */
 .flow { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); column-gap: 26px; align-items: stretch; }
 .flow li { position: relative; display: flex; }
@@ -201,9 +201,10 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 .k-data { border-left-color: var(--k-data); } .k-data small { color: var(--k-data); }
 .arch-notes { margin-top: 12px; font-size: 0.86rem; color: var(--ink2); }
 .patterns { margin-top: 20px; }
-.patterns h3 { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); font-weight: 500; margin-bottom: 6px; }
+.patterns h3 { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 500; margin-bottom: 6px; }
 .patterns ul { list-style: none; padding: 0; }
-.patterns li { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
+.patterns li { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink2); }
+.patterns strong { font-weight: 500; color: var(--ink); }
 
 /* ── 06 CONCEPTS ── */
 .concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--rule); }
@@ -215,7 +216,7 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 .concept[open] h3::after { content: ' −'; }
 .concept .def { font-size: 0.86rem; color: var(--ink2); }
 .concept-body { padding: 0 0 16px; display: grid; gap: 8px; font-size: 0.86rem; color: var(--ink2); }
-.concept-body h4 { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); font-weight: 500; }
+.concept-body h4 { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 500; }
 .lvl { font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--ink3); }
 
 /* ── FOOTER (as homepage) ── */
@@ -243,7 +244,9 @@ footer { margin-top: 96px; border-top: 1px solid var(--rule); padding: 28px 0; }
   .flow { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
   .flow li + li::before { content: '↓'; left: 50%; top: -19px; transform: translateX(-50%); }
   .node { min-height: 0; }
-  .arch > summary { flex-wrap: wrap; }
+  .arch > summary { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+  .arch > summary span { grid-row: 2; grid-column: 1 / -1; }
+  .arch > summary::after { grid-row: 1; grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
