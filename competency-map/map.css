@@ -15,6 +15,7 @@
   --ink3: #6f675d;
   --rule: #ccc6b8;
   --accent: #c94b2a;
+  --accent-text: #b23f20; /* darker accent for small text: 5.5:1 on card bg */
   --snowflake: #00A1D9;
   --max: none; /* homepage leaves --max unset, so content spans the padded width */
   --read: 720px;
@@ -116,15 +117,18 @@ nav[aria-label="Site"] { position: sticky; top: 0; z-index: 50; background: var(
 .card h3 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.4rem; line-height: 1.15; }
 .card .summary { color: var(--ink2); font-size: 0.92rem; }
 .card dl { display: grid; gap: 8px; font-size: 0.9rem; }
-.card dt { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); }
+.card dt { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
 .card dd { color: var(--ink); }
 .more { border-top: 1px solid var(--rule); padding-top: 10px; margin-top: auto; }
-.more summary { cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.74rem; color: var(--accent); list-style: none; }
+.more summary { cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.74rem; color: var(--ink2); list-style: none; }
+.more summary:hover { color: var(--ink); }
+.more .when-open, .more[open] .when-closed { display: none; }
+.more[open] .when-open { display: inline; }
 .more summary::-webkit-details-marker { display: none; }
 .more summary::after { content: ' +'; }
 .more[open] summary::after { content: ' −'; }
 .more-body { display: grid; gap: 12px; padding-top: 12px; font-size: 0.9rem; }
-.more-body h4 { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); font-weight: 500; margin-bottom: 4px; }
+.more-body h4 { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 500; margin-bottom: 4px; }
 .more-body ul { color: var(--ink2); }
 .note { border-left: 3px solid #8a5a00; background: var(--bg2); padding: 6px 10px; font-size: 0.86rem; color: var(--ink2); }
 .note + .note { margin-top: 6px; }
