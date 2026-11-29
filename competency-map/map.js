@@ -191,7 +191,7 @@
     if (open) return;
     var p = P[btn.dataset.row];
     tr.insertAdjacentHTML('afterend', '<tr class="detail-row"><td colspan="' + (D.areas.length + 1) + '">' + basisList(p) +
-      '<p><a class="btn-link" href="#project-' + esc(p.id) + '" data-goto="' + esc(p.id) + '">Read the project →</a></p></td></tr>');
+      '<p><a class="btn-link" href="#project-' + esc(p.id) + '" data-goto="' + esc(p.id) + '">View project →</a></p></td></tr>');
   }
 
   function spy() {
