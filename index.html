@@ -803,6 +803,13 @@
       opacity: 1;
       transform: none;
     }
+    @media (max-width: 640px) {
+      /* Number sits above the title so the card body uses the full width */
+      .project-row { grid-template-columns: 1fr; gap: 6px; }
+      .project-num { padding-top: 0; }
+      .project-link { grid-column: 1; margin-top: 12px; }
+    }
+
     .nav-toggle { display: none; }
 
     @media (max-width: 640px) {
