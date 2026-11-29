@@ -60,7 +60,7 @@
     return head +
       '<dl><div><dt>Problem</dt><dd>' + esc(p.problem) + '</dd></div><div><dt>My contribution</dt><dd>' + esc(p.contribution) + '</dd></div></dl>' +
       capTags(p.capabilityIds) +
-      '<details class="more"><summary>' + esc(p.detailsLabel || 'Implementation details') + '</summary><div class="more-body">' +
+      '<details class="more"><summary><span class="when-closed">Read more</span><span class="when-open">Show less</span></summary><div class="more-body">' +
       '<div><h4>Implementation</h4>' + list(p.implementation) + '</div>' +
       (arr(p.stackIds).length ? '<div><h4>Stack</h4>' + stackTags(p.stackIds) + '</div>' : '') +
       arr(p.notes).map(function (n) { return '<div><h4>' + esc(n.label || 'Note') + '</h4><p class="note">' + esc(n.text || n) + '</p></div>'; }).join('') +
