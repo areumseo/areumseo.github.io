@@ -129,10 +129,10 @@
       var projs = arr(s.projectIds).filter(function (id) { return P[id]; }).map(function (id) { return P[id].title; });
       var cons = arr(s.conceptIds).filter(function (id) { return K[id]; }).map(function (id) { return K[id].name; });
       return '<details class="stack-item"><summary><span class="stack-name"><span class="area-dot s-' + esc(s.group || 'tool') + '" aria-hidden="true"></span>' + esc(s.name) + '</span><span class="stack-use">' + esc(s.use) + '</span></summary>' +
-        '<div class="stack-body"><div><b>Capability</b>' + esc(s.capability) + '</div>' +
-        (projs.length ? '<div><b>Projects</b>' + esc(projs.join(', ')) + '</div>' : '') +
-        (cons.length ? '<div><b>Concepts</b>' + esc(cons.join(', ')) + '</div>' : '') +
-        (s.note ? '<div><b>Note</b>' + esc(s.note) + '</div>' : '') + '</div></details>';
+        '<dl class="stack-body"><dt>Capability</dt><dd>' + esc(s.capability) + '</dd>' +
+        (projs.length ? '<dt>Projects</dt><dd>' + esc(projs.join(', ')) + '</dd>' : '') +
+        (cons.length ? '<dt>Concepts</dt><dd>' + esc(cons.join(', ')) + '</dd>' : '') +
+        (s.note ? '<dt>Note</dt><dd>' + esc(s.note) + '</dd>' : '') + '</dl></details>';
     }).join('');
   }
 
