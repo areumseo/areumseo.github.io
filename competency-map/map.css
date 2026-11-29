@@ -146,15 +146,19 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 .row-btn[aria-expanded="true"]::before { content: '−'; }
 .row-btn:hover { color: var(--accent); }
 .detail-row td { background: var(--bg2); font-size: 0.86rem; color: var(--ink2); }
-.detail-row dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; }
-.detail-row dt { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--ink3); }
+.detail-row dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 24px; align-items: baseline; margin-bottom: 10px; }
+.detail-row dt { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent-text); }
+.detail-row dt, .detail-row dd, .mcard dt, .mcard dd { padding: 9px 0; border-top: 1px solid var(--rule); }
+.detail-row dt:first-of-type, .detail-row dd:first-of-type, .mcard dt:first-of-type, .mcard dd:first-of-type { border-top: 0; }
 .matrix-cards { display: none; }
 .mcard { border-bottom: 1px solid var(--rule); }
 .mcard summary { cursor: pointer; padding: 12px 0; display: flex; justify-content: space-between; gap: 12px; list-style: none; }
 .mcard summary::-webkit-details-marker { display: none; }
 .mcard .marks { font-family: 'DM Mono', monospace; letter-spacing: 0.2em; white-space: nowrap; }
-.mcard dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; padding: 0 0 14px; font-size: 0.86rem; }
-.mcard dt { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--ink3); }
+.mcard dl { display: grid; grid-template-columns: 1fr; align-items: baseline; padding: 0 0 14px; font-size: 0.86rem; }
+.mcard dt { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--accent-text); }
+.mcard dl dt { padding-bottom: 0; }
+.mcard dl dd { border-top: 0; padding-top: 4px; }
 
 /* ── 04 STACK ── */
 .search { display: grid; gap: 6px; max-width: 460px; }
@@ -169,8 +173,8 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 .stack-name::before { content: '+ '; font-family: 'DM Mono', monospace; color: var(--ink3); }
 .stack-item[open] .stack-name::before { content: '− '; }
 .stack-use { color: var(--ink2); font-size: 0.9rem; }
-.stack-body { padding: 0 0 14px 1.4em; display: grid; gap: 6px; font-size: 0.86rem; color: var(--ink2); }
-.stack-body b { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 0.7rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 6px; }
+.stack-body { padding: 0 0 14px 1.4em; display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; align-items: baseline; font-size: 0.86rem; color: var(--ink2); }
+.stack-body dt { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 0.7rem; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.05em; }
 .empty { padding: 20px 0; color: var(--ink2); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 
 /* ── 05 ARCHITECTURE ── */
