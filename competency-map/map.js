@@ -77,7 +77,8 @@
 
   // 03 ─ matrix
   function renderMatrix() {
-    $('#matrix-legend').innerHTML = Object.keys(MARKS).map(function (k) { return '<li><strong aria-hidden="true">' + k + '</strong>' + esc(MARKS[k]) + '</li>'; }).join('');
+    var used = {}; arr(D.projects).forEach(function (p) { Object.keys(p.areaMarks || {}).forEach(function (k) { used[p.areaMarks[k].mark] = 1; }); });
+    $('#matrix-legend').innerHTML = Object.keys(MARKS).filter(function (k) { return used[k]; }).map(function (k) { return '<li><strong aria-hidden="true">' + k + '</strong>' + esc(MARKS[k]) + '</li>'; }).join('');
     var head = '<tr><th scope="col">Project</th>' + D.areas.map(function (a) { return '<th scope="col"><span class="area-dot a-' + esc(a.id) + '" aria-hidden="true"></span>' + twoLines(a.name) + '</th>'; }).join('') + '</tr>';
     var rows = D.projects.map(function (p) {
       return '<tr><th scope="row"><button type="button" class="row-btn" aria-expanded="false" data-row="' + esc(p.id) + '">' + esc(p.title) + '</button></th>' +
@@ -222,7 +223,7 @@
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261128g').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261130a').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();

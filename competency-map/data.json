@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-28",
+    "updatedAt": "2026-11-30",
     "note": ""
   },
   "areas": [
@@ -194,6 +194,236 @@
   ],
   "projects": [
     {
+      "id": "content-search-assistant",
+      "title": "Content Search Assistant",
+      "kind": "project",
+      "status": "",
+      "summary": "A multilingual Slack assistant for finding localized content.",
+      "problem": "Colleagues needed a faster way to find localized content in their language.",
+      "contribution": "I built and operated the search pipeline, agent, and Slack app. I used query logs to reduce the share of searches that returned no results.",
+      "implementation": [
+        "Cortex Agent orchestration over Cortex Search services and SQL functions",
+        "Keyword search first; semantic search when keyword search finds no matches",
+        "Language-inference priority, tool-routing rules and response-format constraints",
+        "Search text and metadata prepared from source content",
+        "Investigated inconsistencies in search metadata and used query logs to guide improvements",
+        "Python Slack Bolt app over Socket Mode: Home tab, Block Kit, DM commands, mentions, modal filters",
+        "Multilingual queries, CJK spacing normalization and Slack mrkdwn handling",
+        "Docker (linux/amd64) images, versioning and rolling deployment on SPCS; managed with Snowflake CLI and the agent-studio CLI",
+        "Usage logging → zero-result query analysis → fixes → redeploy"
+      ],
+      "notes": [
+        {
+          "label": "Outcome",
+          "text": "In production use across multiple languages; the share of searches returning no results fell after log-driven fixes."
+        }
+      ],
+      "capabilityIds": [
+        "agent-orch",
+        "search-eng",
+        "multilingual",
+        "event-driven",
+        "container-ops",
+        "observability"
+      ],
+      "stackIds": [
+        "python",
+        "sql",
+        "cortex-agent",
+        "cortex-search",
+        "embeddings",
+        "ilike-udf",
+        "change-tracking",
+        "slack-bolt",
+        "spcs",
+        "docker",
+        "snowflake-cli",
+        "agent-studio-cli",
+        "oauth",
+        "secrets",
+        "git",
+        "usage-logs"
+      ],
+      "areaMarks": {
+        "ai": {
+          "mark": "●",
+          "note": "Agent orchestration, tool routing, keyword → semantic multi-stage retrieval."
+        },
+        "data": {
+          "mark": "●",
+          "note": "Search text and metadata preparation, change tracking for index refresh."
+        },
+        "app": {
+          "mark": "●",
+          "note": "Python Slack Bolt app over Socket Mode with Block Kit UI."
+        },
+        "ops": {
+          "mark": "●",
+          "note": "Docker images and rolling deployment, usage logging and log-driven fixes."
+        }
+      }
+    },
+    {
+      "id": "subtitle-studio",
+      "title": "Video Subtitling Pipeline",
+      "kind": "project",
+      "status": "",
+      "summary": "Connects transcription, translation, rule-based subtitle formatting, human review and video burn-in.",
+      "problem": "Subtitling mixed AI steps, strict formatting rules and human judgment, and each was handled separately.",
+      "contribution": "I built the pipeline and browser review app. I used AI for transcription and translation and explicit rules for subtitle timing, line length, and line breaks.",
+      "implementation": [
+        "Transcription → LLM translation → deterministic formatting → browser review → FFmpeg burn-in",
+        "Snowflake Cortex AI with Claude and GPT model fallback",
+        "Submit → poll → retry → validate against an internal translation service’s asynchronous API",
+        "Line length, timing, reading speed and language-specific line breaking, including Korean and Japanese rules",
+        "Review app (Next.js, React, TanStack Query) with Web Audio waveform timeline, source-text alignment and versioned drafts",
+        "On-demand AI phrase matching; pytest and Vitest regression tests",
+        "Reusable agent skill for natural-language project setup"
+      ],
+      "notes": [
+        {
+          "label": "Outcome",
+          "text": "In use for subtitling in multiple languages, with AI drafts, rule-based formatting and human review in one flow."
+        }
+      ],
+      "capabilityIds": [
+        "multimodal",
+        "model-fallback",
+        "async-integration",
+        "deterministic",
+        "review-ux",
+        "media-eng",
+        "testing"
+      ],
+      "stackIds": [
+        "python",
+        "typescript",
+        "nextjs",
+        "tanstack",
+        "cortex-ai-llm",
+        "stored-procedures",
+        "rest-async",
+        "spcs",
+        "ffmpeg",
+        "web-audio",
+        "vitest-pytest",
+        "agent-skills"
+      ],
+      "areaMarks": {
+        "ai": {
+          "mark": "●",
+          "note": "Cortex AI transcription and translation, Claude/GPT fallback, AI phrase matching."
+        },
+        "data": {
+          "mark": "—",
+          "note": null
+        },
+        "app": {
+          "mark": "●",
+          "note": "Async submit/poll/retry, review app with waveform timeline, FFmpeg + libass rendering."
+        },
+        "ops": {
+          "mark": "●",
+          "note": "Regression tests, App Runtime deployment, self-service edition."
+        }
+      }
+    },
+    {
+      "id": "ai-analytics-skills",
+      "title": "AI Analytics Skills",
+      "kind": "project",
+      "status": "",
+      "summary": "Reusable AI skills that help the team analyze localization data using shared metric definitions.",
+      "problem": "Teammates asking AI tools for numbers got answers built on different assumptions.",
+      "contribution": "I built the skills around a semantic model and verified SQL queries, published them to the team catalog, and set up usage reporting.",
+      "implementation": [
+        "Skills for translation volume, per-language performance and efficiency analysis",
+        "Semantic Model YAML and a Verified Query Repository (VQR) for grounding",
+        "Cortex Code Skills published to a team skill catalog",
+        "Scheduled usage reporting (Stored Procedure · Task · Notification Integration), maintained after rollout",
+        "Counting logic cross-checked across ingestion, dashboard and skills"
+      ],
+      "notes": [
+        {
+          "label": "Outcome",
+          "text": "Published to the team skill catalog and used for recurring analysis, with usage reported on a schedule."
+        }
+      ],
+      "capabilityIds": [
+        "agent-skills",
+        "nl2sql",
+        "semantic-modeling",
+        "observability",
+        "scheduled-automation"
+      ],
+      "stackIds": [
+        "agent-skills",
+        "semantic-yaml",
+        "vqr",
+        "stored-procedures",
+        "tasks",
+        "notification",
+        "shared-metric-views",
+        "usage-logs"
+      ],
+      "areaMarks": {
+        "ai": {
+          "mark": "●",
+          "note": "Agent skills grounded in a semantic model and verified queries."
+        },
+        "data": {
+          "mark": "●",
+          "note": "Consistent counting across ingestion, dashboard and skills."
+        },
+        "app": {
+          "mark": "●",
+          "note": "Scheduled email report built from stored procedures and tasks."
+        },
+        "ops": {
+          "mark": "●",
+          "note": "Usage logging, team catalog, scheduled usage reporting maintained after rollout."
+        }
+      }
+    },
+    {
+      "id": "qa-exception-planner",
+      "title": "QA Exception Planner",
+      "kind": "project",
+      "status": "",
+      "detailsLabel": "Design details",
+      "summary": "A design for handling exceptions in blog translation QA, including when to hand a case to a human reviewer.",
+      "problem": "Automated QA needs a defined way to handle cases it should not resolve on its own.",
+      "contribution": "I designed the decision rules, handoff conditions, and evaluation scenarios and criteria. The evaluation has yet to be run.",
+      "implementation": [
+        "Constrained planning, guardrails and human hand-off as design concerns",
+        "Evaluation scenarios and criteria designed"
+      ],
+      "notes": [],
+      "capabilityIds": [
+        "eval-design",
+        "guardrails"
+      ],
+      "stackIds": [],
+      "areaMarks": {
+        "ai": {
+          "mark": "△",
+          "note": "Constrained planning and evaluation design — design level."
+        },
+        "data": {
+          "mark": "—",
+          "note": null
+        },
+        "app": {
+          "mark": "—",
+          "note": "Design only; no implementation is claimed."
+        },
+        "ops": {
+          "mark": "△",
+          "note": "Guardrails and human hand-off defined as design concerns."
+        }
+      }
+    },
+    {
       "id": "operations-dashboard",
       "title": "Operations Dashboard",
       "kind": "project",
@@ -212,7 +442,7 @@
       "notes": [
         {
           "label": "Outcome",
-          "text": "I used Snowflake Dynamic Tables to precompute costly job-level calculations and reduce page-load timeouts."
+          "text": "Request, volume and cost questions are now answered from one daily view instead of being stitched together by hand. Precomputing job-level calculations with Dynamic Tables reduced page-load timeouts."
         }
       ],
       "capabilityIds": [
@@ -276,6 +506,10 @@
       ],
       "notes": [
         {
+          "label": "Outcome",
+          "text": "Quarterly translation volume is now reported from one reproducible definition, and published figures stay fixed."
+        },
+        {
           "label": "Scope",
           "text": "My work covered mapping and using Wrike data from a Fivetran-synced cache."
         }
@@ -335,6 +569,10 @@
       ],
       "notes": [
         {
+          "label": "Outcome",
+          "text": "Dashboard cards and agent answers now return matching numbers for the same question."
+        },
+        {
           "label": "Scope",
           "text": "A shared foundation that the other projects build on, rather than a separate project."
         }
@@ -386,7 +624,12 @@
         "Per-user query cache, data-freshness indicator and graceful fallback when access is missing",
         "Vitest unit tests, feature branches with automated PR checks, semantic-versioned releases and changelog"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "label": "Outcome",
+          "text": "Launched to the team with a user guide, and maintained through versioned releases."
+        }
+      ],
       "capabilityIds": [
         "fullstack",
         "analytical-sql",
@@ -433,58 +676,6 @@
       }
     },
     {
-      "id": "ai-analytics-skills",
-      "title": "AI Analytics Skills",
-      "kind": "project",
-      "status": "",
-      "summary": "Reusable AI skills that help the team analyze localization data using shared metric definitions.",
-      "problem": "Teammates asking AI tools for numbers got answers built on different assumptions.",
-      "contribution": "I built the skills around a semantic model and verified SQL queries, published them to the team catalog, and set up usage reporting.",
-      "implementation": [
-        "Skills for translation volume, per-language performance and efficiency analysis",
-        "Semantic Model YAML and a Verified Query Repository (VQR) for grounding",
-        "Cortex Code Skills published to a team skill catalog",
-        "Scheduled usage reporting (Stored Procedure · Task · Notification Integration), maintained after rollout",
-        "Counting logic cross-checked across ingestion, dashboard and skills"
-      ],
-      "notes": [],
-      "capabilityIds": [
-        "agent-skills",
-        "nl2sql",
-        "semantic-modeling",
-        "observability",
-        "scheduled-automation"
-      ],
-      "stackIds": [
-        "agent-skills",
-        "semantic-yaml",
-        "vqr",
-        "stored-procedures",
-        "tasks",
-        "notification",
-        "shared-metric-views",
-        "usage-logs"
-      ],
-      "areaMarks": {
-        "ai": {
-          "mark": "●",
-          "note": "Agent skills grounded in a semantic model and verified queries."
-        },
-        "data": {
-          "mark": "●",
-          "note": "Consistent counting across ingestion, dashboard and skills."
-        },
-        "app": {
-          "mark": "●",
-          "note": "Scheduled email report built from stored procedures and tasks."
-        },
-        "ops": {
-          "mark": "●",
-          "note": "Usage logging, team catalog, scheduled usage reporting maintained after rollout."
-        }
-      }
-    },
-    {
       "id": "quarterly-newsletter",
       "title": "Quarterly Newsletter",
       "kind": "project",
@@ -500,7 +691,12 @@
         "Editorial and data rules maintained as a versioned agent skill shared in the team catalog",
         "Planning data connected from Google Sheets through MCP; shared web page published with role-based access"
       ],
-      "notes": [],
+      "notes": [
+        {
+          "label": "Outcome",
+          "text": "Each issue is generated and checked by the pipeline, and its figures can be traced back to the snapshot it was built from."
+        }
+      ],
       "capabilityIds": [
         "email-eng",
         "historical",
@@ -533,174 +729,6 @@
         "ops": {
           "mark": "●",
           "note": "Pre- and post-send QA, role-based shared page."
-        }
-      }
-    },
-    {
-      "id": "subtitle-studio",
-      "title": "Video Subtitling Pipeline",
-      "kind": "project",
-      "status": "",
-      "summary": "Connects transcription, translation, rule-based subtitle formatting, human review and video burn-in.",
-      "problem": "Subtitling mixed AI steps, strict formatting rules and human judgment, and each was handled separately.",
-      "contribution": "I built the pipeline and browser review app. I used AI for transcription and translation and explicit rules for subtitle timing, line length, and line breaks.",
-      "implementation": [
-        "Transcription → LLM translation → deterministic formatting → browser review → FFmpeg burn-in",
-        "Snowflake Cortex AI with Claude and GPT model fallback",
-        "Submit → poll → retry → validate against an internal translation service’s asynchronous API",
-        "Line length, timing, reading speed and language-specific line breaking, including Korean and Japanese rules",
-        "Review app (Next.js, React, TanStack Query) with Web Audio waveform timeline, source-text alignment and versioned drafts",
-        "On-demand AI phrase matching; pytest and Vitest regression tests",
-        "Reusable agent skill for natural-language project setup"
-      ],
-      "notes": [
-        {
-          "label": "Scope",
-          "text": "The pipeline supports multilingual subtitling, with language-specific formatting rules."
-        }
-      ],
-      "capabilityIds": [
-        "multimodal",
-        "model-fallback",
-        "async-integration",
-        "deterministic",
-        "review-ux",
-        "media-eng",
-        "testing"
-      ],
-      "stackIds": [
-        "python",
-        "typescript",
-        "nextjs",
-        "tanstack",
-        "cortex-ai-llm",
-        "stored-procedures",
-        "rest-async",
-        "spcs",
-        "ffmpeg",
-        "web-audio",
-        "vitest-pytest",
-        "agent-skills"
-      ],
-      "areaMarks": {
-        "ai": {
-          "mark": "●",
-          "note": "Cortex AI transcription and translation, Claude/GPT fallback, AI phrase matching."
-        },
-        "data": {
-          "mark": "—",
-          "note": null
-        },
-        "app": {
-          "mark": "●",
-          "note": "Async submit/poll/retry, review app with waveform timeline, FFmpeg + libass rendering."
-        },
-        "ops": {
-          "mark": "●",
-          "note": "Regression tests, App Runtime deployment, self-service edition."
-        }
-      }
-    },
-    {
-      "id": "content-search-assistant",
-      "title": "Content Search Assistant",
-      "kind": "project",
-      "status": "",
-      "summary": "A multilingual Slack assistant for finding localized content.",
-      "problem": "Colleagues needed a faster way to find localized content in their language.",
-      "contribution": "I built and operated the search pipeline, agent, and Slack app. I used query logs to reduce the share of searches that returned no results.",
-      "implementation": [
-        "Cortex Agent orchestration over Cortex Search services and SQL functions",
-        "Keyword search first; semantic search when keyword search finds no matches",
-        "Language-inference priority, tool-routing rules and response-format constraints",
-        "Search text and metadata prepared from source content",
-        "Investigated inconsistencies in search metadata and used query logs to guide improvements",
-        "Python Slack Bolt app over Socket Mode: Home tab, Block Kit, DM commands, mentions, modal filters",
-        "Multilingual queries, CJK spacing normalization and Slack mrkdwn handling",
-        "Docker (linux/amd64) images, versioning and rolling deployment on SPCS; managed with Snowflake CLI and the agent-studio CLI",
-        "Usage logging → zero-result query analysis → fixes → redeploy"
-      ],
-      "notes": [],
-      "capabilityIds": [
-        "agent-orch",
-        "search-eng",
-        "multilingual",
-        "event-driven",
-        "container-ops",
-        "observability"
-      ],
-      "stackIds": [
-        "python",
-        "sql",
-        "cortex-agent",
-        "cortex-search",
-        "embeddings",
-        "ilike-udf",
-        "change-tracking",
-        "slack-bolt",
-        "spcs",
-        "docker",
-        "snowflake-cli",
-        "agent-studio-cli",
-        "oauth",
-        "secrets",
-        "git",
-        "usage-logs"
-      ],
-      "areaMarks": {
-        "ai": {
-          "mark": "●",
-          "note": "Agent orchestration, tool routing, keyword → semantic multi-stage retrieval."
-        },
-        "data": {
-          "mark": "●",
-          "note": "Search text and metadata preparation, change tracking for index refresh."
-        },
-        "app": {
-          "mark": "●",
-          "note": "Python Slack Bolt app over Socket Mode with Block Kit UI."
-        },
-        "ops": {
-          "mark": "●",
-          "note": "Docker images and rolling deployment, usage logging and log-driven fixes."
-        }
-      }
-    },
-    {
-      "id": "qa-exception-planner",
-      "title": "QA Exception Planner",
-      "kind": "project",
-      "status": "",
-      "detailsLabel": "Design details",
-      "summary": "A design for handling exceptions in blog translation QA, including when to hand a case to a human reviewer.",
-      "problem": "Automated QA needs a defined way to handle cases it should not resolve on its own.",
-      "contribution": "I designed the decision rules, handoff conditions, and evaluation scenarios and criteria. The evaluation has yet to be run.",
-      "implementation": [
-        "Constrained planning, guardrails and human hand-off as design concerns",
-        "Evaluation scenarios and criteria designed"
-      ],
-      "notes": [],
-      "capabilityIds": [
-        "eval-design",
-        "guardrails"
-      ],
-      "stackIds": [],
-      "areaMarks": {
-        "ai": {
-          "mark": "△",
-          "note": "Constrained planning and evaluation design — design level."
-        },
-        "data": {
-          "mark": "—",
-          "note": null
-        },
-        "app": {
-          "mark": "?",
-          "note": "Implementation status not claimed."
-        },
-        "ops": {
-          "mark": "△",
-          "note": "Guardrails and human hand-off defined as design concerns."
         }
       }
     }
@@ -1028,7 +1056,8 @@
         "shared-metrics"
       ],
       "conceptIds": [
-        "semantic-layer"
+        "semantic-layer",
+        "grounding"
       ],
       "aliases": [],
       "note": null,
@@ -1043,7 +1072,8 @@
         "ai-analytics-skills"
       ],
       "conceptIds": [
-        "semantic-layer"
+        "semantic-layer",
+        "grounding"
       ],
       "aliases": [
         "VQR"
@@ -1080,7 +1110,8 @@
       ],
       "conceptIds": [
         "multi-stage",
-        "embeddings"
+        "embeddings",
+        "multilingual-retrieval"
       ],
       "aliases": [
         "semantic search"
@@ -1145,7 +1176,8 @@
         "subtitle-studio"
       ],
       "conceptIds": [
-        "fallback"
+        "fallback",
+        "output-validation"
       ],
       "aliases": [
         "llm",
@@ -1734,6 +1766,87 @@
       "aliases": []
     },
     {
+      "id": "grounding",
+      "name": "Grounding",
+      "definition": "Tying a model’s answer to definitions, data or examples it is given, rather than to what it infers on its own.",
+      "inPractice": "The analytics skills answer from a semantic model and verified queries, and the dashboard’s “Ask the data” uses the same metric definitions as its cards.",
+      "projectLinks": [
+        {
+          "projectId": "ai-analytics-skills",
+          "level": "direct",
+          "note": null
+        },
+        {
+          "projectId": "operations-dashboard",
+          "level": "direct",
+          "note": null
+        },
+        {
+          "projectId": "shared-metrics",
+          "level": "related",
+          "note": null
+        }
+      ],
+      "relatedIds": [
+        "semantic-layer",
+        "tool-routing"
+      ],
+      "question": "Is this number built from a definition we agreed on, or from the model’s own assumptions?",
+      "aliases": [
+        "rag",
+        "verified queries"
+      ]
+    },
+    {
+      "id": "output-validation",
+      "name": "Validating model output",
+      "definition": "Checking what a model returns against explicit rules before anything downstream uses it.",
+      "inPractice": "Translated subtitle text is validated before it reaches the formatter, and the search agent’s replies are held to response-format rules.",
+      "projectLinks": [
+        {
+          "projectId": "subtitle-studio",
+          "level": "direct",
+          "note": null
+        },
+        {
+          "projectId": "content-search-assistant",
+          "level": "direct",
+          "note": null
+        }
+      ],
+      "relatedIds": [
+        "deterministic",
+        "retry"
+      ],
+      "question": "What happens when the model returns something malformed or incomplete?",
+      "aliases": [
+        "structured output",
+        "guardrails"
+      ]
+    },
+    {
+      "id": "multilingual-retrieval",
+      "name": "Multilingual retrieval",
+      "definition": "Searching across content and queries in several languages.",
+      "inPractice": "The search assistant infers the language a user wants and normalizes CJK spacing before searching.",
+      "projectLinks": [
+        {
+          "projectId": "content-search-assistant",
+          "level": "direct",
+          "note": null
+        }
+      ],
+      "relatedIds": [
+        "multi-stage",
+        "zero-result"
+      ],
+      "question": "When a search misses, is the content absent in that language, or did the query fail to match?",
+      "aliases": [
+        "cjk",
+        "language"
+      ]
+    },
+    {
       "id": "eval-vs-test",
       "name": "Software testing and AI evaluation",
       "definition": "Tests check code behavior against expected outputs; evaluations judge model or agent behavior against criteria.",
@@ -1945,72 +2058,6 @@
   ],
   "architectures": [
     {
-      "id": "loc",
-      "title": "Localization Data & Analytics",
-      "description": "How translation-operations data becomes one set of shared metrics.",
-      "lanes": [
-        {
-          "label": "Ingestion",
-          "steps": [
-            {
-              "label": "Phrase TMS API",
-              "kind": "data"
-            },
-            {
-              "label": "Snowpark Python + External Access",
-              "kind": "app"
-            },
-            {
-              "label": "Stored procedures + Task DAG",
-              "kind": "app"
-            },
-            {
-              "label": "Job / step / status history",
-              "kind": "data"
-            }
-          ]
-        },
-        {
-          "label": "Second source",
-          "steps": [
-            {
-              "label": "Wrike",
-              "kind": "data"
-            },
-            {
-              "label": "Fivetran-synced cache",
-              "kind": "data"
-            },
-            {
-              "label": "Status & workflow mapping",
-              "kind": "rule"
-            }
-          ]
-        },
-        {
-          "label": "Shared metrics",
-          "steps": [
-            {
-              "label": "Counting rules + reconciliation",
-              "kind": "rule"
-            },
-            {
-              "label": "Shared metric views",
-              "kind": "data"
-            },
-            {
-              "label": "Dashboard · semantic model · skills · newsletter",
-              "kind": "app"
-            }
-          ]
-        }
-      ],
-      "notes": [
-        "Records are reconciled across systems before they are counted.",
-        "The newsletter reads point-in-time snapshots, separate from live analysis."
-      ]
-    },
-    {
       "id": "search",
       "title": "Content Search Assistant",
       "description": "Request path, search-data path and improvement loop.",
@@ -2124,6 +2171,72 @@
       ],
       "notes": [
         "I built a browser-based review workflow for subtitle drafts, with versioning before final rendering."
+      ]
+    },
+    {
+      "id": "loc",
+      "title": "Localization Data & Analytics",
+      "description": "How translation-operations data becomes one set of shared metrics.",
+      "lanes": [
+        {
+          "label": "Ingestion",
+          "steps": [
+            {
+              "label": "Phrase TMS API",
+              "kind": "data"
+            },
+            {
+              "label": "Snowpark Python + External Access",
+              "kind": "app"
+            },
+            {
+              "label": "Stored procedures + Task DAG",
+              "kind": "app"
+            },
+            {
+              "label": "Job / step / status history",
+              "kind": "data"
+            }
+          ]
+        },
+        {
+          "label": "Second source",
+          "steps": [
+            {
+              "label": "Wrike",
+              "kind": "data"
+            },
+            {
+              "label": "Fivetran-synced cache",
+              "kind": "data"
+            },
+            {
+              "label": "Status & workflow mapping",
+              "kind": "rule"
+            }
+          ]
+        },
+        {
+          "label": "Shared metrics",
+          "steps": [
+            {
+              "label": "Counting rules + reconciliation",
+              "kind": "rule"
+            },
+            {
+              "label": "Shared metric views",
+              "kind": "data"
+            },
+            {
+              "label": "Dashboard · semantic model · skills · newsletter",
+              "kind": "app"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Records are reconciled across systems before they are counted.",
+        "The newsletter reads point-in-time snapshots, separate from live analysis."
       ]
     },
     {
