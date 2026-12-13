@@ -106,6 +106,31 @@ nav[aria-label="Site"] { position: sticky; top: 0; z-index: 50; background: var(
 .area p { color: var(--ink2); font-size: 0.92rem; margin-bottom: 12px; }
 .area .area-projects { font-size: 0.82rem; color: var(--ink3); margin-top: 12px; }
 
+
+/* ── 01 CAPABILITY NETWORK ── */
+.net-wrap { background: #fbf9f4; border: 1px solid var(--rule); border-radius: 4px; padding: 24px; margin-bottom: 36px; }
+#cap-net { display: block; width: 100%; height: auto; }
+#cap-net text { font-family: 'DM Sans', sans-serif; }
+.net-edge { fill: none; stroke-width: 1.4; opacity: 0.38; transition: opacity .15s, stroke-width .15s; }
+.na-ai { stroke: var(--a-ai); } .na-data { stroke: var(--a-data); } .na-app { stroke: var(--a-app); } .na-ops { stroke: var(--a-ops); }
+.nd-ai { fill: var(--a-ai); } .nd-data { fill: var(--a-data); } .nd-app { fill: var(--a-app); } .nd-ops { fill: var(--a-ops); }
+#cap-net .net-area { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.nt-ai { fill: var(--a-ai); } .nt-data { fill: var(--a-data); } .nt-app { fill: var(--a-app); } .nt-ops { fill: var(--a-ops); }
+.net-cap text { font-size: 13px; fill: var(--ink2); }
+.net-proj rect { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+#cap-net .net-proj text { font-family: 'DM Serif Display', serif; font-size: 15px; fill: var(--ink); }
+.net-node { cursor: pointer; outline: none; transition: opacity .15s; }
+.net-node:focus-visible rect { stroke: var(--accent); stroke-width: 2; }
+.net-node:focus-visible circle { stroke: var(--accent); stroke-width: 2; }
+#cap-net.is-focus .net-edge { opacity: 0.06; }
+#cap-net.is-focus .net-node { opacity: 0.28; }
+#cap-net.is-focus .net-node.on { opacity: 1; }
+#cap-net.is-focus .net-cap.on text { fill: var(--ink); }
+#cap-net.is-focus .net-edge.on { opacity: 0.9; stroke-width: 2.4; }
+.net-caption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink2); min-height: 2.9em; }
+.net-cap-name { font-weight: 500; color: var(--ink); }
+.net-caption a { color: var(--accent-text); border-bottom: 1px solid currentColor; }
+
 /* ── 02 PROJECTS ── */
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .card { border: 1px solid var(--rule); border-radius: 4px; background: #fbf9f4; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -200,6 +225,32 @@ td.mark { text-align: center; font-size: 1.05rem; width: 15%; }
 .k-human { border-left-color: var(--k-human); } .k-human small { color: var(--k-human); }
 .k-data { border-left-color: var(--k-data); } .k-data small { color: var(--k-data); }
 .arch-notes { margin-top: 12px; font-size: 0.86rem; color: var(--ink2); }
+/* SVG flow diagrams (wide screens); the stacked boxes above are the fallback below 1080px. */
+.arch-svg { display: none; margin-top: 8px; }
+.arch-svg svg { display: block; width: 100%; height: auto; }
+.arch-svg text { font-family: 'DM Sans', sans-serif; }
+.arch-svg .as-lane { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--accent-text); }
+.arch-svg .as-kind { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.arch-svg .as-label { font-size: 12.5px; fill: var(--ink); }
+.as-box { stroke-width: 1; }
+.as-arrow { stroke: var(--ink3); stroke-width: 1.3; fill: none; }
+.as-link { stroke: var(--ink3); stroke-width: 1.3; fill: none; stroke-dasharray: 4 4; }
+.arrowhead { fill: var(--ink3); }
+.arch-svg .as-link-label { font-family: 'DM Mono', monospace; font-size: 9.5px; fill: var(--ink3); paint-order: stroke; stroke: #fbf9f4; stroke-width: 4px; }
+.ak-ai .as-box { fill: #f1ebf7; stroke: var(--k-ai); } .ak-ai .as-bar, .ak-ai .as-kind { fill: var(--k-ai); }
+.ak-rule .as-box { fill: #e9f2ec; stroke: var(--k-rule); } .ak-rule .as-bar, .ak-rule .as-kind { fill: var(--k-rule); }
+.ak-human .as-box { fill: #fbece7; stroke: var(--k-human); } .ak-human .as-bar { fill: var(--k-human); } .ak-human .as-kind { fill: var(--accent-text); }
+.ak-data .as-box { fill: #e4f2f7; stroke: var(--k-data); } .ak-data .as-bar, .ak-data .as-kind { fill: var(--k-data); }
+.ak-app .as-box { fill: #efece6; stroke: var(--k-app); } .ak-app .as-bar, .ak-app .as-kind { fill: var(--k-app); }
+.as-band.ab-ai { fill: var(--k-ai); } .as-band.ab-rule { fill: var(--k-rule); } .as-band.ab-human { fill: var(--accent-text); } .as-band.ab-app { fill: var(--k-app); } .as-band.ab-data { fill: var(--bg2); }
+.arch-svg .as-band-label { font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; fill: #fff; }
+.arch-svg .as-band-label.ab-data { fill: var(--ink2); }
+.arch-cross { margin-top: 14px; }
+@media (min-width: 1080px) {
+  .arch-svg { display: block; }
+  .arch-html { display: none; }
+}
+
 .patterns { margin-top: 20px; }
 .patterns h3 { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); font-weight: 500; margin-bottom: 6px; }
 .patterns ul { list-style: none; padding: 0; }
@@ -233,6 +284,7 @@ footer { margin-top: 96px; border-top: 1px solid var(--rule); padding: 28px 0; }
   .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
+  .net-wrap { padding: 16px 12px; }
   .nav-tag { display: none; }
   .nav-inner { gap: 14px; }
   .nav-menu { gap: 14px; font-size: 0.82rem; overflow-x: auto; scrollbar-width: none; }
