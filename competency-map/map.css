@@ -129,6 +129,11 @@ nav[aria-label="Site"] { position: sticky; top: 0; z-index: 50; background: var(
 #cap-net.is-focus .net-edge.on { opacity: 0.9; stroke-width: 2.4; }
 .net-caption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--ink2); min-height: 2.9em; }
 .net-cap-name { font-weight: 500; color: var(--ink); }
+.net-picker { margin-bottom: 18px; gap: 6px; }
+.net-picker .chip { font-size: 0.78rem; padding: 3px 10px; }
+.net-picker[hidden] { display: none; }
+.net-edge.is-solid { opacity: 0.85; stroke-width: 2; }
+.is-focus-mode .net-caption { border-top: none; padding-top: 0; }
 .net-caption a { color: var(--accent-text); border-bottom: 1px solid currentColor; }
 
 /* ── 02 PROJECTS ── */

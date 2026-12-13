@@ -157,14 +157,18 @@
   }
 
   // 01 ─ capability network: projects in the middle, capabilities grouped by area on the sides.
-  var netMode = '', netWidth = 0, netPin = null;
-  function renderNetwork() {
+  var netMode = '', netWidth = 0, netPin = null, netSel = null;
+  function renderNetwork(force) {
     var host = $('#cap-net-wrap'); if (!host) return;
     var cw = Math.floor(host.clientWidth); if (!cw) return;
-    var mode = cw >= 820 ? 'wide' : 'narrow';
-    if (mode === netMode && (mode === 'wide' || cw === netWidth)) return;
+    var mode = cw >= 820 ? 'wide' : cw >= 560 ? 'narrow' : 'focus';
+    if (!force && mode === netMode && (mode === 'wide' || cw === netWidth)) return;
     netMode = mode; netWidth = cw;
     var svg = $('#cap-net'); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var picker = $('#cap-net-picker');
+    picker.hidden = mode !== 'focus';
+    host.classList.toggle('is-focus-mode', mode === 'focus');
+    if (mode === 'focus') { renderNetFocus(svg, cw); return; }
     var edgesG = svgEl('g', {}, svg), pos = {}, pp = {}, W, H;
     var caps = D.capabilities, projs = D.projects;
 
@@ -244,7 +248,44 @@
     netFocus(netPin);
   }
 
+  // Phones: one project at a time, fanned out to only the capabilities it used.
+  function renderNetFocus(svg, W) {
+    if (!netSel || !P[netSel]) netSel = D.projects[0].id;
+    var picker = $('#cap-net-picker');
+    picker.innerHTML = D.projects.map(function (p) { return '<button type="button" class="chip" data-net="' + esc(p.id) + '" aria-pressed="' + (p.id === netSel) + '">' + esc(p.title) + '</button>'; }).join('');
+    var p = P[netSel];
+    var ids = arr(p.capabilityIds).filter(function (c) { return C[c]; }).sort(function (x, y) { return AREA_ORDER.indexOf(C[x].areaId) - AREA_ORDER.indexOf(C[y].areaId); });
+    var PW = Math.round(W * 0.38), dotX = PW + Math.max(40, Math.round(W * 0.12)), chars = Math.max(10, Math.floor((W - dotX - 14) / 7.4));
+    var edgesG = svgEl('g', {}, svg), y = 14, last = '', rows = [];
+    ids.forEach(function (cid) {
+      var c = C[cid];
+      if (c.areaId !== last) {
+        if (last) y += 12;
+        wrapWords(A[c.areaId].name, Math.floor((W - dotX + 6) / 6.6)).forEach(function (l) { svgEl('text', { x: dotX - 4, y: y, class: 'net-area nt-' + c.areaId, style: 'font-size:10px' }, svg, l); y += 14; });
+        y += 8; last = c.areaId;
+      }
+      var lines = wrapWords(c.name, chars);
+      var g = svgEl('g', { class: 'net-cap' }, svg);
+      svgEl('circle', { cx: dotX, cy: y - 5, r: 4.5, class: 'nd-' + c.areaId }, g);
+      lines.forEach(function (l, i) { svgEl('text', { x: dotX + 12, y: y + i * 18, style: 'font-size:15px;fill:var(--ink)' }, g, l); });
+      rows.push({ y: y - 5, area: c.areaId });
+      y += 30 + (lines.length - 1) * 18;
+    });
+    var H = Math.max(y - 12, 90), cy = H / 2;
+    var tl = wrapWords(p.title, Math.max(8, Math.floor((PW - 20) / 7.6))), h = 18 + tl.length * 19;
+    var pg = svgEl('g', { class: 'net-proj' }, svg);
+    svgEl('rect', { x: 1, y: cy - h / 2, width: PW - 2, height: h, rx: 10 }, pg);
+    tl.forEach(function (l, j) { svgEl('text', { x: 12, y: cy - h / 2 + 23 + j * 19, style: 'font-size:16px' }, pg, l); });
+    rows.forEach(function (r) {
+      var sx = PW - 1, ex = dotX - 5, mx = (sx + ex) / 2;
+      svgEl('path', { class: 'net-edge is-solid na-' + r.area, d: 'M' + sx + ',' + cy + ' C' + mx + ',' + cy + ' ' + mx + ',' + r.y + ' ' + ex + ',' + r.y }, edgesG);
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    $('#cap-net-caption').innerHTML = esc(p.summary) + ' <a href="#project-' + esc(p.id) + '" data-goto="' + esc(p.id) + '">View project →</a>';
+  }
+
   function netFocus(k) {
+    if (netMode === 'focus') return;
     var svg = $('#cap-net'), cap = $('#cap-net-caption');
     $all('.on', svg).forEach(function (e) { e.classList.remove('on'); });
     if (!k) { svg.classList.remove('is-focus'); cap.textContent = 'Select a project or capability to trace its connections.'; return; }
@@ -357,8 +398,9 @@
   // events
   function bind() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-filter],[data-area],[data-row],#stack-clear,[data-goto]');
+      var t = e.target.closest('[data-filter],[data-area],[data-row],#stack-clear,[data-goto],[data-net]');
       if (!t) return;
+      if (t.dataset.net) { netSel = t.dataset.net; renderNetwork(true); var b = $('#cap-net-picker [data-net="' + netSel + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       if (t.dataset.filter) { areaFilter = t.dataset.filter; renderProjects(); }
       else if (t.dataset.area) { areaFilter = t.dataset.area; renderProjects(); $('#projects').scrollIntoView(); $('#project-filter .chip[aria-pressed="true"]').focus({ preventScroll: true }); }
       else if (t.dataset.row) { toggleRow(t); }
