@@ -137,20 +137,247 @@
     }).join('');
   }
 
-  // 05 ─ architecture
+  // SVG helpers (network + architecture diagrams)
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, parent, text) {
+    var e = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  // Greedy word wrap by character budget (SVG text has no wrapping).
+  function wrapWords(text, max) {
+    var lines = [], line = '';
+    String(text).split(' ').forEach(function (w) {
+      if (line && (line + ' ' + w).length > max) { lines.push(line); line = w; } else { line = line ? line + ' ' + w : w; }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  // 01 ─ capability network: projects in the middle, capabilities grouped by area on the sides.
+  var netMode = '', netWidth = 0, netPin = null, netSel = null;
+  function renderNetwork(force) {
+    var host = $('#cap-net-wrap'); if (!host) return;
+    var cw = Math.floor(host.clientWidth); if (!cw) return;
+    var mode = cw >= 820 ? 'wide' : cw >= 560 ? 'narrow' : 'focus';
+    if (!force && mode === netMode && (mode === 'wide' || cw === netWidth)) return;
+    netMode = mode; netWidth = cw;
+    var svg = $('#cap-net'); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var picker = $('#cap-net-picker');
+    picker.hidden = mode !== 'focus';
+    host.classList.toggle('is-focus-mode', mode === 'focus');
+    if (mode === 'focus') { renderNetFocus(svg, cw); return; }
+    var edgesG = svgEl('g', {}, svg), pos = {}, pp = {}, W, H;
+    var caps = D.capabilities, projs = D.projects;
+
+    function capNode(c, x, y, anchor, lines, fs) {
+      var g = svgEl('g', { class: 'net-node net-cap', 'data-k': 'c:' + c.id, tabindex: 0, role: 'button', 'aria-label': c.name + ' (capability)' }, svg);
+      var dx = anchor === 'end' ? 10 : -10;
+      svgEl('circle', { cx: x + dx, cy: y - 4, r: 4, class: 'nd-' + c.areaId }, g);
+      lines.forEach(function (l, i) { svgEl('text', { x: x + (anchor === 'end' ? -4 : 4), y: y + i * (fs + 3), 'text-anchor': anchor, style: 'font-size:' + fs + 'px' }, g, l); });
+      pos[c.id] = { x: x + dx, y: y - 4, area: c.areaId };
+    }
+
+    if (mode === 'wide') {
+      W = 1110;
+      var colY = function (areaIds, x, anchor) {
+        var y = 24;
+        areaIds.forEach(function (aid) {
+          svgEl('text', { x: x, y: y, 'text-anchor': anchor, class: 'net-area nt-' + aid }, svg, A[aid].name);
+          y += 22;
+          caps.filter(function (c) { return c.areaId === aid; }).forEach(function (c) { capNode(c, x, y, anchor, [c.name], 13); y += 25; });
+          y += 26;
+        });
+        return y;
+      };
+      var half = Math.ceil(AREA_ORDER.length / 2);
+      H = Math.max(colY(AREA_ORDER.slice(0, half), 250, 'end'), colY(AREA_ORDER.slice(half), W - 250, 'start')) - 20;
+      var PW = 250, gap = (H - 60) / Math.max(1, projs.length - 1);
+      projs.forEach(function (p, i) {
+        var y = 30 + i * gap;
+        var g = svgEl('g', { class: 'net-node net-proj', 'data-k': 'p:' + p.id, tabindex: 0, role: 'button', 'aria-label': p.title + ' (project)' }, svg);
+        svgEl('rect', { x: W / 2 - PW / 2, y: y - 17, width: PW, height: 34, rx: 17 }, g);
+        svgEl('text', { x: W / 2, y: y + 5, 'text-anchor': 'middle' }, g, p.title);
+        pp[p.id] = { l: W / 2 - PW / 2, r: W / 2 + PW / 2, y: y };
+      });
+    } else {
+      W = cw;
+      var PWn = Math.min(200, Math.round(W * 0.4)), dotX = PWn + Math.max(46, Math.round((W - PWn - 240) * 0.6)), labelChars = Math.max(12, Math.floor((W - dotX - 8) / 6.4));
+      var y = 16;
+      AREA_ORDER.forEach(function (aid) {
+        wrapWords(A[aid].name, Math.floor((W - dotX + 10) / 6.6)).forEach(function (l) { svgEl('text', { x: dotX - 4, y: y, class: 'net-area nt-' + aid, style: 'font-size:10px' }, svg, l); y += 14; });
+        y += 6;
+        caps.filter(function (c) { return c.areaId === aid; }).forEach(function (c) {
+          var lines = wrapWords(c.name, labelChars);
+          capNode(c, dotX + 10, y, 'start', lines, 12);
+          y += 21 + (lines.length - 1) * 15;
+        });
+        y += 16;
+      });
+      H = y - 10;
+      var chars = Math.max(10, Math.floor((PWn - 16) / 6.6)), gapn = (H - 60) / Math.max(1, projs.length - 1);
+      projs.forEach(function (p, i) {
+        var lines = wrapWords(p.title, chars), cy = 30 + i * gapn, h = 14 + lines.length * 15;
+        var g = svgEl('g', { class: 'net-node net-proj', 'data-k': 'p:' + p.id, tabindex: 0, role: 'button', 'aria-label': p.title + ' (project)' }, svg);
+        svgEl('rect', { x: 1, y: cy - h / 2, width: PWn - 2, height: h, rx: 8 }, g);
+        lines.forEach(function (l, j) { svgEl('text', { x: 10, y: cy - h / 2 + 18 + j * 15, style: 'font-size:13px' }, g, l); });
+        pp[p.id] = { l: 1, r: PWn - 1, y: cy };
+      });
+    }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+    projs.forEach(function (p) {
+      arr(p.capabilityIds).forEach(function (cid) {
+        var c = pos[cid], q = pp[p.id]; if (!c) return;
+        var ex = c.x < q.l ? q.l : q.r, sx = c.x < q.l ? c.x + 5 : c.x - 5, mx = (sx + ex) / 2;
+        svgEl('path', { class: 'net-edge na-' + c.area, d: 'M' + sx + ',' + c.y + ' C' + mx + ',' + c.y + ' ' + mx + ',' + q.y + ' ' + ex + ',' + q.y, 'data-p': p.id, 'data-c': cid }, edgesG);
+      });
+    });
+
+    $all('.net-node', svg).forEach(function (g) {
+      var k = g.getAttribute('data-k');
+      g.addEventListener('mouseenter', function () { netFocus(k); });
+      g.addEventListener('mouseleave', function () { netFocus(netPin); });
+      g.addEventListener('focus', function () { netFocus(k); });
+      g.addEventListener('blur', function () { netFocus(netPin); });
+      g.addEventListener('click', function () { netPin = netPin === k ? null : k; netFocus(netPin); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); netPin = netPin === k ? null : k; netFocus(netPin); } });
+    });
+    netFocus(netPin);
+  }
+
+  // Phones: one project at a time, fanned out to only the capabilities it used.
+  function renderNetFocus(svg, W) {
+    if (!netSel || !P[netSel]) netSel = D.projects[0].id;
+    var picker = $('#cap-net-picker');
+    picker.innerHTML = D.projects.map(function (p) { return '<button type="button" class="chip" data-net="' + esc(p.id) + '" aria-pressed="' + (p.id === netSel) + '">' + esc(p.title) + '</button>'; }).join('');
+    var p = P[netSel];
+    var ids = arr(p.capabilityIds).filter(function (c) { return C[c]; }).sort(function (x, y) { return AREA_ORDER.indexOf(C[x].areaId) - AREA_ORDER.indexOf(C[y].areaId); });
+    var PW = Math.round(W * 0.38), dotX = PW + Math.max(40, Math.round(W * 0.12)), chars = Math.max(10, Math.floor((W - dotX - 14) / 7.4));
+    var edgesG = svgEl('g', {}, svg), y = 14, last = '', rows = [];
+    ids.forEach(function (cid) {
+      var c = C[cid];
+      if (c.areaId !== last) {
+        if (last) y += 12;
+        wrapWords(A[c.areaId].name, Math.floor((W - dotX + 6) / 6.6)).forEach(function (l) { svgEl('text', { x: dotX - 4, y: y, class: 'net-area nt-' + c.areaId, style: 'font-size:10px' }, svg, l); y += 14; });
+        y += 8; last = c.areaId;
+      }
+      var lines = wrapWords(c.name, chars);
+      var g = svgEl('g', { class: 'net-cap' }, svg);
+      svgEl('circle', { cx: dotX, cy: y - 5, r: 4.5, class: 'nd-' + c.areaId }, g);
+      lines.forEach(function (l, i) { svgEl('text', { x: dotX + 12, y: y + i * 18, style: 'font-size:15px;fill:var(--ink)' }, g, l); });
+      rows.push({ y: y - 5, area: c.areaId });
+      y += 30 + (lines.length - 1) * 18;
+    });
+    var H = Math.max(y - 12, 90), cy = H / 2;
+    var tl = wrapWords(p.title, Math.max(8, Math.floor((PW - 20) / 7.6))), h = 18 + tl.length * 19;
+    var pg = svgEl('g', { class: 'net-proj' }, svg);
+    svgEl('rect', { x: 1, y: cy - h / 2, width: PW - 2, height: h, rx: 10 }, pg);
+    tl.forEach(function (l, j) { svgEl('text', { x: 12, y: cy - h / 2 + 23 + j * 19, style: 'font-size:16px' }, pg, l); });
+    rows.forEach(function (r) {
+      var sx = PW - 1, ex = dotX - 5, mx = (sx + ex) / 2;
+      svgEl('path', { class: 'net-edge is-solid na-' + r.area, d: 'M' + sx + ',' + cy + ' C' + mx + ',' + cy + ' ' + mx + ',' + r.y + ' ' + ex + ',' + r.y }, edgesG);
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    $('#cap-net-caption').innerHTML = esc(p.summary) + ' <a href="#project-' + esc(p.id) + '" data-goto="' + esc(p.id) + '">View project →</a>';
+  }
+
+  function netFocus(k) {
+    if (netMode === 'focus') return;
+    var svg = $('#cap-net'), cap = $('#cap-net-caption');
+    $all('.on', svg).forEach(function (e) { e.classList.remove('on'); });
+    if (!k) { svg.classList.remove('is-focus'); cap.textContent = 'Select a project or capability to trace its connections.'; return; }
+    svg.classList.add('is-focus');
+    var t = k.slice(0, 1), id = k.slice(2), other = [];
+    var node = $('[data-k="' + k + '"]', svg); if (node) node.classList.add('on');
+    $all('.net-edge', svg).forEach(function (e) {
+      if (e.getAttribute(t === 'p' ? 'data-p' : 'data-c') !== id) return;
+      e.classList.add('on');
+      var o = t === 'p' ? e.getAttribute('data-c') : e.getAttribute('data-p');
+      other.push(o);
+      var on = $('[data-k="' + (t === 'p' ? 'c:' : 'p:') + o + '"]', svg); if (on) on.classList.add('on');
+    });
+    function projLink(pid) { return '<a href="#project-' + esc(pid) + '" data-goto="' + esc(pid) + '">' + esc(P[pid].title) + '</a>'; }
+    if (t === 'p') {
+      cap.innerHTML = '<span class="net-cap-name">' + esc(P[id].title) + '</span> draws on ' + esc(other.map(function (c) { return C[c].name; }).join(', ')) + '. <a href="#project-' + esc(id) + '" data-goto="' + esc(id) + '">View project →</a>';
+    } else {
+      cap.innerHTML = '<span class="net-cap-name">' + esc(C[id].name) + '</span> shows up in ' + other.map(projLink).join(', ') + '.';
+    }
+  }
+
+  // 05 ─ architecture: SVG flow diagrams on wide screens, stacked boxes below 1080px.
+  var WHO = { data: 'Source', ai: 'Model', rule: 'Rules', human: 'Person', app: 'App' };
+  function archSvg(a) {
+    var NW = 150, NH = 66, GX = 34, LH = 108, labelled = a.lanes.some(function (l) { return l.label; });
+    // Every diagram shares one viewBox width (widest diagram + lane labels), so boxes render at the same size.
+    var X0 = labelled ? 112 : 0, cols = Math.max.apply(null, D.architectures.map(function (x) { return Math.max.apply(null, x.lanes.map(function (l) { return l.steps.length; })); }));
+    var W = 112 + cols * NW + (cols - 1) * GX + 2, band = a.deciders && a.lanes.length === 1;
+    var H = a.lanes.length * LH - (LH - NH) + 4 + (band ? 46 : 0);
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': a.title + ' flow diagram' });
+    var mid = 'ah-' + a.id, defs = svgEl('defs', {}, svg);
+    var m = svgEl('marker', { id: mid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    svgEl('path', { d: 'M0,0 L10,5 L0,10 z', class: 'arrowhead' }, m);
+    function at(li, si) { return { x: X0 + si * (NW + GX), y: 2 + li * LH }; }
+    var linksG = svgEl('g', {}, svg);
+    a.lanes.forEach(function (l, li) {
+      var y = at(li, 0).y;
+      if (l.label) svgEl('text', { x: 0, y: y + NH / 2 + 4, class: 'as-lane' }, svg, l.label);
+      l.steps.forEach(function (s, si) {
+        var p = at(li, si);
+        if (si) svgEl('path', { class: 'as-arrow', d: 'M' + (p.x - GX + 2) + ',' + (p.y + NH / 2) + ' L' + (p.x - 3) + ',' + (p.y + NH / 2), 'marker-end': 'url(#' + mid + ')' }, svg);
+        var k = KIND[s.kind] ? s.kind : 'app';
+        var g = svgEl('g', { class: 'as-node ak-' + k }, svg);
+        svgEl('rect', { x: p.x, y: p.y, width: NW, height: NH, rx: 5, class: 'as-box' }, g);
+        svgEl('rect', { x: p.x, y: p.y, width: 4, height: NH, class: 'as-bar' }, g);
+        svgEl('text', { x: p.x + 12, y: p.y + 16, class: 'as-kind' }, g, KIND[k]);
+        wrapWords(s.label, 20).slice(0, 3).forEach(function (t, i) { svgEl('text', { x: p.x + 12, y: p.y + 32 + i * 14, class: 'as-label' }, g, t); });
+      });
+    });
+    arr(a.links).forEach(function (ln) {
+      var f = at(ln.from[0], ln.from[1]), t = at(ln.to[0], ln.to[1]), fx = f.x + NW / 2, tx = t.x + NW / 2, gy, d;
+      if (ln.to[0] < ln.from[0]) { gy = f.y - 14; d = 'M' + fx + ',' + f.y + ' L' + fx + ',' + gy + ' L' + tx + ',' + gy + ' L' + tx + ',' + (t.y + NH + 3); }
+      else { gy = t.y - 14; d = 'M' + fx + ',' + (f.y + NH) + ' L' + fx + ',' + gy + ' L' + tx + ',' + gy + ' L' + tx + ',' + (t.y - 3); }
+      svgEl('path', { class: 'as-link', d: d, 'marker-end': 'url(#' + mid + ')' }, linksG);
+      if (ln.label) svgEl('text', { x: (fx + tx) / 2, y: gy - 5, 'text-anchor': 'middle', class: 'as-link-label' }, svg, ln.label);
+    });
+    if (band) {
+      var by = NH + 20, steps = a.lanes[0].steps, runs = [];
+      steps.forEach(function (s, i) { var w = WHO[s.kind] || 'App'; if (runs.length && runs[runs.length - 1].who === w) runs[runs.length - 1].end = i; else runs.push({ who: w, kind: s.kind, start: i, end: i }); });
+      runs.forEach(function (r) {
+        var x1 = at(0, r.start).x - (r.start ? GX / 2 : 0), x2 = at(0, r.end).x + NW + (r.end < steps.length - 1 ? GX / 2 : 0);
+        svgEl('rect', { x: x1, y: by, width: x2 - x1, height: 22, class: 'as-band ab-' + r.kind }, svg);
+        svgEl('text', { x: (x1 + x2) / 2, y: by + 15, 'text-anchor': 'middle', class: 'as-band-label ab-' + r.kind }, svg, r.who);
+      });
+    }
+    return svg;
+  }
+
+  function linkNotes(a) {
+    return arr(a.links).map(function (ln) {
+      var f = a.lanes[ln.from[0]].steps[ln.from[1]].label, t = a.lanes[ln.to[0]].steps[ln.to[1]].label;
+      return f + ' → ' + t + (ln.label ? ' (' + ln.label + ')' : '');
+    });
+  }
+
   function renderArch() {
     $('#arch-legend').innerHTML = Object.keys(KIND).map(function (k) { return '<li><span class="node k-' + k + '">' + esc(KIND[k]) + '</span></li>'; }).join('');
     $('#arch-list').innerHTML = D.architectures.map(function (a, i) {
       var cols = Math.max.apply(null, a.lanes.map(function (l) { return l.steps.length; }));
+      var cross = linkNotes(a);
       return '<details class="arch" style="--cols:' + cols + '"' + (i === 0 ? ' open' : '') + '><summary><h3>' + esc(a.title) + '</h3><span>' + esc(a.description) + '</span></summary><div class="arch-body">' +
+        '<div class="arch-svg" data-arch="' + esc(a.id) + '"></div><div class="arch-html">' +
         a.lanes.map(function (l) {
           return '<div class="lane">' + (l.label ? '<p class="lane-label">' + esc(l.label) + '</p>' : '') + '<ol class="flow">' +
             l.steps.map(function (s) { var k = KIND[s.kind] ? s.kind : 'app'; return '<li><span class="node k-' + k + '"><small>' + esc(KIND[k]) + '</small>' + esc(s.label) + '</span></li>'; }).join('') +
             '</ol></div>';
-        }).join('') + (arr(a.notes).length ? '<div class="arch-notes">' + list(a.notes) + '</div>' : '') + '</div></details>';
+        }).join('') + (cross.length ? '<div class="arch-notes arch-cross"><p class="lane-label">Across lanes</p>' + list(cross) + '</div>' : '') + '</div>' +
+        (arr(a.notes).length ? '<div class="arch-notes">' + list(a.notes) + '</div>' : '') + '</div></details>';
     }).join('') +
       (arr(D.patterns).length ? '<div class="patterns"><h3>Shared patterns (conceptual, not system links)</h3><ul>' +
         D.patterns.map(function (p) { return '<li><strong>' + esc(p.pair) + '</strong> — ' + esc(p.concepts) + '</li>'; }).join('') + '</ul></div>' : '');
+    D.architectures.forEach(function (a) { var host = $('.arch-svg[data-arch="' + a.id + '"]'); if (host) host.appendChild(archSvg(a)); });
   }
 
   // 06 ─ concepts
@@ -171,8 +398,9 @@
   // events
   function bind() {
     document.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-filter],[data-area],[data-row],#stack-clear,[data-goto]');
+      var t = e.target.closest('[data-filter],[data-area],[data-row],#stack-clear,[data-goto],[data-net]');
       if (!t) return;
+      if (t.dataset.net) { netSel = t.dataset.net; renderNetwork(true); var b = $('#cap-net-picker [data-net="' + netSel + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       if (t.dataset.filter) { areaFilter = t.dataset.filter; renderProjects(); }
       else if (t.dataset.area) { areaFilter = t.dataset.area; renderProjects(); $('#projects').scrollIntoView(); $('#project-filter .chip[aria-pressed="true"]').focus({ preventScroll: true }); }
       else if (t.dataset.row) { toggleRow(t); }
@@ -217,13 +445,14 @@
     D.concepts.forEach(function (k) { K[k.id] = k; });
     D.areas.forEach(function (a) { A[a.id] = a; AREA_ORDER.push(a.id); });
     if (D.meta.updatedAt) $('#footer-updated').textContent = 'Seoul · KR · Updated ' + D.meta.updatedAt;
-    renderAreas(); renderProjectFilter(); renderProjects(); renderMatrix(); renderStackLegend(); renderStack(); renderArch(); renderConcepts();
+    renderNetwork(); renderAreas(); renderProjectFilter(); renderProjects(); renderMatrix(); renderStackLegend(); renderStack(); renderArch(); renderConcepts();
     bind(); spy();
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderNetwork, 150); });
     if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261130a').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261213a').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();

@@ -2130,6 +2130,30 @@
           ]
         }
       ],
+      "links": [
+        {
+          "from": [
+            1,
+            2
+          ],
+          "to": [
+            0,
+            4
+          ],
+          "label": "searched when keywords miss"
+        },
+        {
+          "from": [
+            0,
+            5
+          ],
+          "to": [
+            2,
+            0
+          ],
+          "label": "usage logged"
+        }
+      ],
       "notes": [
         "Keyword → semantic is a fallback sequence (multi-stage), not hybrid retrieval."
       ]
@@ -2169,6 +2193,7 @@
           ]
         }
       ],
+      "deciders": true,
       "notes": [
         "I built a browser-based review workflow for subtitle drafts, with versioning before final rendering."
       ]
@@ -2231,6 +2256,28 @@
               "label": "Dashboard · semantic model · skills · newsletter",
               "kind": "app"
             }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": [
+            0,
+            3
+          ],
+          "to": [
+            2,
+            0
+          ]
+        },
+        {
+          "from": [
+            1,
+            2
+          ],
+          "to": [
+            2,
+            0
           ]
         }
       ],
