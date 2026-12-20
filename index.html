@@ -7,7 +7,7 @@
   <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1" />
   <title>Areum Seo</title>
-  <meta name="description" content="Areum Seo — Localization PM, tool builder, and writer." />
+  <meta name="description" content="Areum Seo — applied AI and data solutions: AI agent development, evaluation and validation, data intelligence, and technical program management." />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6J8PH9CVDJ"></script>
   <script>
@@ -508,6 +508,14 @@
       word-break: keep-all;
     }
 
+    .project-focus {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--accent-text, #b23f20);
+      margin: -2px 0 10px;
+    }
+
     .project-body p {
       font-size: 1rem;
       color: var(--ink2);
@@ -666,6 +674,9 @@
       grid-column: 1 / -1;
       border-right: none;
     }
+
+    /* With a full-width last cell, every row above it keeps its bottom rule */
+    .work-grid.has-wide .work-cell:not(:last-child) { border-bottom: 1px solid var(--rule); }
 
     .work-cell-label {
       font-family: 'DM Mono', monospace;
@@ -890,9 +901,9 @@
       <div class="hero-content">
         <div class="hero-eyebrow">
           <div class="dot"></div>
-          <span>Applied AI & Data Solutions · Localization PM · Builder · Seoul</span>
+          <span>Applied AI & Data Solutions · Technical Program Management · Seoul</span>
         </div>
-        <h1>Language, <em>systems,</em><br>and the tools<br>that connect them.</h1>
+        <h1>Building AI systems<br>that work — and<br><em>can be trusted.</em></h1>
       </div>
       <div class="hero-portrait">
         <figure class="hero-demo">
@@ -926,13 +937,13 @@
       <div class="hero-sub-item">
         <div class="hero-sub-label">What I do</div>
         <div class="hero-sub-text">
-          I turn multilingual content and scattered operational data into tools people can use: checks that keep AI output accurate, search that answers from internal knowledge, and dashboards that tie content to results.
+          I design, build, and validate AI-powered solutions for complex business operations. My work spans LLM evaluation, agent orchestration, enterprise automation, and data intelligence, grounded in a background in AI data quality, applied linguistics, and global program management.
         </div>
       </div>
       <div class="hero-sub-item">
         <div class="hero-sub-label">Currently</div>
         <div class="hero-sub-text">
-          Localization Project Manager at Snowflake, where I build the AI and data tooling behind our content operations. Most recently on the floor demoing CoWork at Snowflake World Tour Seoul.
+          Localization Project Manager at Snowflake, with a functional focus on applied AI and data solutions. I lead initiatives from problem definition and solution architecture through AI-assisted implementation, evaluation, and deployment.
         </div>
       </div>
     </div>
@@ -940,7 +951,7 @@
       <span class="home-feature-label">Featured</span>
       <span>
         <span class="home-feature-title" style="display:block">Technical Competency Map</span>
-        <span class="home-feature-text" style="display:block">Internal tools I’ve built that connect data, AI, and operations, from data pipelines and dashboards to multilingual search and subtitle workflows, and the technical decisions behind them.</span>
+        <span class="home-feature-text" style="display:block">How I design, build, and validate AI and data systems at work: the business problem, the architecture, the technical decisions, and how each one is evaluated and kept reliable.</span>
       </span>
       <span class="home-feature-cta" aria-hidden="true">Explore the map →</span>
     </a>
@@ -957,7 +968,7 @@
       </div>
       <div class="terminal-body">
         <div><span class="t-prompt">→ </span><span class="t-cmd">whoami</span></div>
-        <div><span class="t-out">areum seo</span> <span class="t-muted"># applied ai & data solutions, enterprise automation</span></div>
+        <div><span class="t-out">areum seo</span> <span class="t-muted"># applied ai: agents, evaluation, data intelligence, program management</span></div>
         <div style="margin-top: 6px;"><span class="t-prompt">→ </span><span class="t-cmd">ls ./skills</span></div>
         <div><span class="t-out">korean</span> <span class="t-out">japanese</span> <span class="t-out">english</span> <span class="t-out">python</span> <span class="t-out">rag</span> <span class="t-out">llm-eval</span> <span class="t-out">snowflake</span> <span class="t-out">fastapi</span> <span class="t-out">sql</span> <span class="t-out">agent-orchestration</span> <span class="t-out">claude-code</span></div>
         <div style="margin-top: 6px;"><span class="t-prompt">→ </span><span class="t-cmd">cat ./now.txt</span></div>
@@ -978,7 +989,7 @@
       <div class="about-grid">
         <div class="about-text">
           <p>
-            I'm Areum Seo — a localization professional, linguist, and builder working across Korean, Japanese, and English. I came to Tokyo on a MEXT scholarship, earned a master's degree in applied linguistics at Tokyo University of Foreign Studies, and taught Japanese at Waseda before moving into industry. Teaching is where I learned to explain a system to someone who has never seen it — which turns out to be most of what I still do.
+            I'm Areum Seo — I work in applied AI, with a foundation in AI data quality, applied linguistics, and global operations across Korean, Japanese, and English. I came to Tokyo on a MEXT scholarship, earned a master's degree in applied linguistics at Tokyo University of Foreign Studies, and taught Japanese at Waseda before moving into industry. Teaching is where I learned to explain a system to someone who has never seen it — which turns out to be most of what I still do.
           </p>
           <p>
             Since then, my work has spanned localization QA, translation, project management, and language operations — including Alexa AI data operations at Amazon Japan, where I received a Customer Obsession Award, and nearly four years as an in-house interpreter and translator at Kakao Piccoma, facilitating Korean, Japanese, and English across international operations, business development, and analysis. At Snowflake, I build production AI systems: LLM evaluation pipelines, RAG services, agentic workflows, and governed data intelligence. Most recently, I demonstrated CoWork to visitors at the Snowflake World Tour Seoul experience zone: same instinct as the classroom, shorter attention span.
@@ -991,6 +1002,14 @@
           <div class="sidebar-row">
             <div class="sidebar-key">base</div>
             <div class="sidebar-val">Seoul, South Korea</div>
+          </div>
+          <div class="sidebar-row">
+            <div class="sidebar-key">focus</div>
+            <div class="sidebar-val">AI Agent Development · Evaluation & Validation · Data Intelligence · Technical Program Management</div>
+          </div>
+          <div class="sidebar-row">
+            <div class="sidebar-key">foundation</div>
+            <div class="sidebar-val">AI Data Quality · Applied Linguistics · Global Operations</div>
           </div>
           <div class="sidebar-row">
             <div class="sidebar-key">langs</div>
@@ -1023,33 +1042,33 @@
         <div class="project-row">
           <div class="project-num">01</div>
           <div class="project-body">
-            <h3>Find Your Sole</h3>
-            <p>A web app that recommends running and everyday comfort shoes from a few questions about your feet, lifestyle, and budget. Every match comes with an AI explanation of why it fits you, in Korean or English.</p>
+            <h3>Alliegent</h3>
+            <div class="project-focus">Agent Orchestration · Workflow Automation · Reliability</div>
+            <p>A personal operations agent I run every day. It keeps a Notion agenda current, posts scheduled briefs and an AI news digest to Discord, takes requests in plain Korean or English, and tracks my GitHub projects: each night it logs what reached the default branch and what is still in review. The Discord bot and the job scheduler share a single asyncio loop, so it runs as one process on one small machine.</p>
             <div class="project-notes">
-              <div class="project-note"><span class="project-note-label">Problem</span><span>Choosing a shoe means weighing arch, pronation, terrain, mileage, and budget all at once.</span></div>
-              <div class="project-note"><span class="project-note-label">Iteration</span><span>Started in May 2026 as a Streamlit prototype, then a FastAPI backend and a Flutter app, and now this web app. In October it widened from running shoes to everyday comfort shoes. An in-app feedback inbox, a note plus an optional screenshot, collects what people actually run into. Built mainly with Claude Code, with Codex as a second pair of eyes.</span></div>
+              <div class="project-note"><span class="project-note-label">Problem</span><span>A personal agent is only useful if it runs on time, says when something breaks, and doesn&rsquo;t make things up.</span></div>
+              <div class="project-note"><span class="project-note-label">Reliability</span><span>A status command shows each scheduled job&rsquo;s last run (sent, quiet, or failed), so a quiet channel can be told apart from a broken one. The machine pulls the main branch on a schedule, runs the test suite, and restarts only if it passes; a failing commit is rolled back. Jobs that write to Notion preview by default and need an explicit commit.</span></div>
+              <div class="project-note"><span class="project-note-label">Grounding</span><span>When asked for an opinion, it answers only from the reports it already posts in that channel, has no tools, and is told to say so rather than invent a figure.</span></div>
+              <div class="project-note"><span class="project-note-label">Agent experiments</span><span>Separately from Alliegent&rsquo;s own features, its projects are where I experiment with multi-agent development using external coding agents: implementation, code verification, pull request review, and deployment. Those agents are separate tools; Alliegent&rsquo;s part is the record of what each project shipped.</span></div>
             </div>
             <div class="project-tags">
               <span class="tag s-claude">Claude</span>
-              <span class="tag s-tool">TypeScript</span>
-              <span class="tag s-tool">Vite</span>
               <span class="tag s-tool">Python</span>
-              <span class="tag s-tool">FastAPI</span>
-              <span class="tag s-tool">PostgreSQL</span>
-              <span class="tag s-tool">Render</span>
-              <span class="tag s-practice">Web</span>
+              <span class="tag s-tool">asyncio</span>
+              <span class="tag s-tool">Notion API</span>
+              <span class="tag s-tool">Discord</span>
+              <span class="tag s-tool">GitHub API</span>
+              <span class="tag s-practice">CI / self-update</span>
             </div>
           </div>
-          <div class="project-link">
-            <a class="primary" href="https://findyoursole.app" target="_blank">findyoursole.app →</a>
-            <a href="https://github.com/areumseo/find-your-sole" target="_blank">GitHub →</a>
-          </div>
+          <div class="project-link"><a href="https://github.com/areumseo/alliegent" target="_blank">GitHub →</a></div>
         </div>
 
         <div class="project-row">
           <div class="project-num">02</div>
           <div class="project-body">
             <h3>Stockpulse Select</h3>
+            <div class="project-focus">AI Evaluation · Data Grounding · Guardrails</div>
             <p>A dashboard for discovering, comparing and tracking Korean and US stocks and ETFs. Claude suggests candidates and writes the notes, but every price, return and market cap comes from Naver Finance data, and any ticker it can&rsquo;t resolve is dropped.</p>
             <div class="project-notes">
               <div class="project-note"><span class="project-note-label">Problem</span><span>An AI that finds stocks can just as easily invent a ticker or a return.</span></div>
@@ -1075,23 +1094,35 @@
         <div class="project-row">
           <div class="project-num">03</div>
           <div class="project-body">
-            <h3>Alliegent</h3>
-            <p>A personal AI agent that manages weekly schedules, tracks projects, and reports to Discord. Runs a Discord bot and task scheduler in a single asyncio loop — automating daily briefs, AI news digests, overdue alerts, and weekly reviews. Mention it in chat to add tasks or check your schedule in Korean or English.</p>
+            <h3>Find Your Sole</h3>
+            <div class="project-focus">AI Recommendation · Product Development</div>
+            <p>A web app that recommends running and everyday comfort shoes from a few questions about your feet, lifestyle, and budget. Every match comes with an AI explanation of why it fits you, in Korean or English.</p>
+            <div class="project-notes">
+              <div class="project-note"><span class="project-note-label">Problem</span><span>Choosing a shoe means weighing arch, pronation, terrain, mileage, and budget all at once.</span></div>
+              <div class="project-note"><span class="project-note-label">Iteration</span><span>Started in May 2026 as a Streamlit prototype, then a FastAPI backend and a Flutter app, and now this web app. In October it widened from running shoes to everyday comfort shoes. An in-app feedback inbox, a note plus an optional screenshot, collects what people actually run into. Built mainly with Claude Code, with Codex as a second pair of eyes.</span></div>
+            </div>
             <div class="project-tags">
               <span class="tag s-claude">Claude</span>
+              <span class="tag s-tool">TypeScript</span>
+              <span class="tag s-tool">Vite</span>
               <span class="tag s-tool">Python</span>
-              <span class="tag s-tool">Notion API</span>
-              <span class="tag s-tool">Discord</span>
-              <span class="tag s-tool">Fly.io</span>
+              <span class="tag s-tool">FastAPI</span>
+              <span class="tag s-tool">PostgreSQL</span>
+              <span class="tag s-tool">Render</span>
+              <span class="tag s-practice">Web</span>
             </div>
           </div>
-          <div class="project-link"><a href="https://github.com/areumseo/alliegent" target="_blank">GitHub →</a></div>
+          <div class="project-link">
+            <a class="primary" href="https://findyoursole.app" target="_blank">findyoursole.app →</a>
+            <a href="https://github.com/areumseo/find-your-sole" target="_blank">GitHub →</a>
+          </div>
         </div>
 
         <div class="project-row">
           <div class="project-num">04</div>
           <div class="project-body">
             <h3>Moon Rabbit&rsquo;s Way Home</h3>
+            <div class="project-focus">Rapid Prototyping · Creative Development</div>
             <p>A Chuseok runner game in the spirit of the Chrome dino. Help the moon rabbit get home for the holiday by jumping over relatives&rsquo; nagging &mdash; &ldquo;Married yet?&rdquo;, &ldquo;How much do you make?&rdquo; &mdash; and grabbing songpyeon along the way. Built in a day with Claude Code as a single HTML file, with Korean and English versions localized rather than translated so every nag lands in both languages, plus shareable score cards.</p>
             <div class="project-notes">
               <div class="project-note"><span class="project-note-label">Iteration</span><span>Built in a day, then fixed what real phones exposed: with no viewport tag they showed the desktop layout, and the game-over panel didn&rsquo;t fit a 120px-tall canvas, so it now opens below the canvas on small screens.</span></div>
@@ -1133,27 +1164,32 @@
         </div>
         <a class="featured-link" href="https://snowflake-kr.medium.com/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%8A%94-%EB%AA%A8%EC%98%80%EB%8A%94%EB%8D%B0-%EC%97%85%EB%AC%B4%EB%8A%94-%EC%99%9C-%ED%8C%8C%ED%8E%B8%ED%99%94%EB%90%98%EC%96%B4-%EC%9E%88%EC%9D%84%EA%B9%8C-8be6d6f34956" target="_blank" rel="noopener">Read article (Korean) →</a>
       </article>
-      <div class="work-grid">
+      <div class="work-grid has-wide">
         <div class="work-cell">
           <div class="work-cell-label">Core</div>
-          <h3>Applied AI & Automation</h3>
-          <p>Building production AI systems — LLM evaluation pipelines, RAG services, agentic workflows, multimodal automation — from architecture to deployment.</p>
+          <h3>Applied AI & Agent Development</h3>
+          <p>Designing and building AI-powered business solutions, including RAG services, agentic workflows, multimodal automation, and enterprise applications through AI-assisted development.</p>
         </div>
         <div class="work-cell">
           <div class="work-cell-label">Specialization</div>
+          <h3>AI Evaluation & Quality Engineering</h3>
+          <p>Designing evaluation criteria, validation workflows, test scenarios, guardrails, and human-in-the-loop processes to improve the reliability of AI-generated outputs. Grounded in prior experience in Alexa AI data quality and multilingual content assessment.</p>
+        </div>
+        <div class="work-cell">
+          <div class="work-cell-label">Platform</div>
           <h3>Data Intelligence & Analytics</h3>
           <p>Architecting data pipelines, governed semantic views, operational dashboards, and natural-language analytics on Snowflake.</p>
         </div>
         <div class="work-cell">
-          <div class="work-cell-label">Foundation</div>
-          <h3>Translation & Interpretation</h3>
-          <p>Direct language work across Korean, Japanese, and English — translation, interpretation, and localization QA across linguistics, gaming, technical docs, marketing, and entertainment.</p>
-          <a href="work-experience.html" style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent);margin-top:12px;display:inline-block;">Browse archive →</a>
+          <div class="work-cell-label">Operations</div>
+          <h3>Technical Program Management</h3>
+          <p>Leading cross-functional initiatives from requirements definition and pilot validation to deployment and operational handoff, connecting business needs with technical implementation.</p>
         </div>
         <div class="work-cell">
-          <div class="work-cell-label">Operations</div>
-          <h3>Localization Project Management</h3>
-          <p>End-to-end localization PM across gaming, tech, marketing, and entertainment — vendor management, quality processes, and cross-functional delivery.</p>
+          <div class="work-cell-label">Foundation</div>
+          <h3>Language & Linguistic Expertise</h3>
+          <p>Translation, interpretation, and localization QA across Korean, Japanese, and English, built on graduate training in applied linguistics, and end-to-end localization program management across gaming, tech, marketing, and entertainment.</p>
+          <a href="work-experience.html" style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent);margin-top:12px;display:inline-block;">Browse archive →</a>
         </div>
         <div class="work-cell">
           <div class="work-cell-label">Background</div>
@@ -1161,7 +1197,7 @@
           <p>Academic work in linguistics, language education, and assessment — developed during graduate study in Tokyo.</p>
           <a href="publications.html" style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--accent);margin-top:12px;display:inline-block;">Browse archive →</a>
         </div>
-        <div class="work-cell">
+        <div class="work-cell wide">
           <div class="work-cell-label">Beyond</div>
           <h3>Media & Reporting</h3>
           <p>Tokyo correspondent work and selected video reporting. Language-first coverage of culture, society, and place.</p>
