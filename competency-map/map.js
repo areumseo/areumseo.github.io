@@ -121,7 +121,8 @@
       var t = s._t || (s._t = stackText(s));
       return q.split(/\s+/).every(function (w) { return t.indexOf(w) >= 0; });
     });
-    $('#stack-count').textContent = q ? items.length + ' of ' + D.stack.length + ' technologies match' : D.stack.length + ' technologies';
+    var nPractice = D.stack.filter(function (s) { return s.group === 'practice'; }).length, nTech = D.stack.length - nPractice;
+    $('#stack-count').textContent = q ? items.length + ' of ' + D.stack.length + ' entries match' : nTech + ' tools & platforms · ' + nPractice + ' patterns & practices';
     if (!items.length) {
       $('#stack-list').innerHTML = '<div class="empty"><span>Nothing matches that search.</span><button type="button" class="btn-link" id="stack-clear">Clear search</button></div>';
       return;
@@ -185,7 +186,7 @@
       var colY = function (areaIds, x, anchor) {
         var y = 24;
         areaIds.forEach(function (aid) {
-          svgEl('text', { x: x, y: y, 'text-anchor': anchor, class: 'net-area nt-' + aid }, svg, A[aid].name);
+          svgEl('text', { x: x, y: y, 'text-anchor': anchor, class: 'net-area nt-' + aid }, svg, A[aid].short || A[aid].name);
           y += 22;
           caps.filter(function (c) { return c.areaId === aid; }).forEach(function (c) { capNode(c, x, y, anchor, [c.name], 13); y += 25; });
           y += 26;
@@ -452,7 +453,7 @@
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261213a').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261220a').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();

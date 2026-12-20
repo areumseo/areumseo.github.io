@@ -16,7 +16,8 @@
     },
     {
       "id": "app",
-      "name": "Application Development",
+      "name": "Application Development (AI-assisted)",
+      "short": "App Development (AI-assisted)",
       "summary": "Web apps, a Slack app, asynchronous API integrations, review tooling and media processing."
     },
     {
@@ -33,7 +34,7 @@
     },
     {
       "id": "search-eng",
-      "name": "Search Engineering",
+      "name": "Search & Retrieval",
       "areaId": "ai"
     },
     {
@@ -113,7 +114,7 @@
     },
     {
       "id": "fullstack",
-      "name": "Full-stack Web Development",
+      "name": "Web Apps (AI-assisted)",
       "areaId": "app"
     },
     {
@@ -250,7 +251,7 @@
           "note": "Agent orchestration, tool routing, keyword → semantic multi-stage retrieval."
         },
         "data": {
-          "mark": "●",
+          "mark": "△",
           "note": "Search text and metadata preparation, change tracking for index refresh."
         },
         "app": {
@@ -376,7 +377,7 @@
           "note": "Consistent counting across ingestion, dashboard and skills."
         },
         "app": {
-          "mark": "●",
+          "mark": "△",
           "note": "Scheduled email report built from stored procedures and tasks."
         },
         "ops": {
@@ -544,7 +545,7 @@
           "note": "API ingestion, historical backfill, counting rules as a SQL view, dated snapshots, reconciliation."
         },
         "app": {
-          "mark": "●",
+          "mark": "△",
           "note": "External API integration through External Access Integration."
         },
         "ops": {
@@ -590,7 +591,7 @@
       ],
       "areaMarks": {
         "ai": {
-          "mark": "●",
+          "mark": "△",
           "note": "Semantic model is the basis for agent answers."
         },
         "data": {
@@ -1104,7 +1105,7 @@
       "id": "cortex-search",
       "name": "Cortex Search",
       "use": "Semantic retrieval over content",
-      "capability": "Search engineering",
+      "capability": "Search and retrieval",
       "projectIds": [
         "content-search-assistant"
       ],
