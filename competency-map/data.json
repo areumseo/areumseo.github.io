@@ -11,7 +11,7 @@
     },
     {
       "id": "data",
-      "name": "Data & Analytics Engineering",
+      "name": "Data & Analytics",
       "summary": "Ingestion from external APIs, counting rules as code, shared metric definitions and point-in-time snapshots."
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "id": "search-eng",
-      "name": "Search & Retrieval",
+      "name": "Retrieval & Search Design",
       "areaId": "ai"
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       "id": "fullstack",
-      "name": "Web Apps (AI-assisted)",
+      "name": "Web App Development (AI-assisted)",
       "areaId": "app"
     },
     {
