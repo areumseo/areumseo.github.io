@@ -121,8 +121,7 @@
       var t = s._t || (s._t = stackText(s));
       return q.split(/\s+/).every(function (w) { return t.indexOf(w) >= 0; });
     });
-    var nPractice = D.stack.filter(function (s) { return s.group === 'practice'; }).length, nTech = D.stack.length - nPractice;
-    $('#stack-count').textContent = q ? items.length + ' of ' + D.stack.length + ' entries match' : nTech + ' tools & platforms · ' + nPractice + ' patterns & practices';
+    $('#stack-count').textContent = q ? items.length + ' of ' + D.stack.length + ' entries match' : '';
     if (!items.length) {
       $('#stack-list').innerHTML = '<div class="empty"><span>Nothing matches that search.</span><button type="button" class="btn-link" id="stack-clear">Clear search</button></div>';
       return;
@@ -453,7 +452,7 @@
   }
 
   $('#year').textContent = new Date().getFullYear();
-  fetch('data.json?v=20261220b').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
+  fetch('data.json?v=20261220c').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(init).catch(function () {
     $('#main').insertAdjacentHTML('afterbegin', '<p class="noscript">The project data could not be loaded. Please refresh the page.</p>');
   });
 })();
